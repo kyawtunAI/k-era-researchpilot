@@ -1,6 +1,7 @@
 """SQLAlchemy ORM models — one class per PostgreSQL table.
 
-These map to the tables already created by docs/schema.sql.
+Tables are created automatically on startup (see main.py: Base.metadata.create_all),
+so a fresh database needs no manual migration step.
 """
 from datetime import datetime
 

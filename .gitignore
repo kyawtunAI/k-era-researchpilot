@@ -37,3 +37,10 @@ Thumbs.db
 Final Project Research Paper (Test)/
 Final Research Paper AI/
 *.pptx
+
+# ---- Non-deployment artifacts (kept locally, out of the deploy repo) ----
+docs/
+System Architecuture/
+PROJECT_GUIDE.md
+/package-lock.json
+.claude/
