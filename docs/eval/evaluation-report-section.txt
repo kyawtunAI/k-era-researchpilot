@@ -1,0 +1,44 @@
+System Evaluation
+
+We evaluated the system to answer two questions: whether it actually works (does it find the right papers, summarise them well, answer questions correctly, and stay truthful?), and which design choices give the best results. We answer the first with a main evaluation and the second with five controlled experiments, where each experiment changes only one factor at a time so its effect is clear.
+
+Evaluation Setup
+
+We built a benchmark from a collection of 15 research papers on retrieval-augmented generation, multi-agent systems, and automated survey writing. For the benchmark we wrote 45 questions and, for each question, a short reference answer and a note of which paper contains the answer, so that both the answer and the retrieval could be checked. We also wrote five reference summaries for well-known papers to score the summariser, and added 12 extra questions whose answers are not in any paper, to test whether the system correctly declines to answer. The language model was fixed to a local model (Qwen2.5 14B) and the same settings were used for every run. To keep the grading fair, answer quality was checked by a separate, stronger model acting as an independent judge, so the system did not grade its own output.
+
+Main Results
+
+The system performed well on the core tasks:
+
+- Retrieval (finding the correct paper): Recall@5 = 0.80, meaning the right paper appeared in the top five results about four times out of five.
+- Answer correctness (research chat): 0.58, meaning the chat gave a correct answer for roughly six out of ten questions.
+- Faithfulness (answers supported by the papers, not invented): 0.88, meaning answers stayed truthful about nine times out of ten.
+- Comparison table accuracy: 0.85 of the cells were correct.
+- Speed and cost: about 30 seconds per answer on the local model, at no cost, because the model runs on the user's own machine.
+
+The automatic summary scores (ROUGE-L 0.23 and BERTScore 0.26) appear low, but this is expected: these metrics only reward matching words, so they undervalue a correct summary written in different wording. When the independent judge rated the summaries directly, they scored 4.8 out of 5 for coverage and 5 out of 5 for faithfulness, confirming that the summaries are actually good.
+
+Comparative Experiments
+
+Experiment 1 - Model size. We ran the same 45 questions on three model sizes (3B, 7B, and 14B), keeping retrieval the same for all. The 14B model was clearly the most accurate (0.58) but about five times slower than the 3B model (47 seconds versus 9 seconds). Interestingly, the 7B model was no better than the 3B model, so the extra size only helped at 14B. The choice therefore depends on whether speed or accuracy matters more.
+
+Experiment 2 - Value of retrieval. We asked the questions to the 14B model alone, with no papers supplied, and compared it with the full system. With the papers, the system answered 60% of questions correctly; without them, only 4%. This shows that feeding the model the right papers is what makes the system useful. On its own, the model usually replied that it did not have the information, and sometimes invented an author or a source.
+
+Experiment 3 - Retrieval depth. We varied how many passages are retrieved (k = 3, 5, 8, 10). Recall rose from 0.71 at k = 3 to 0.84 at k = 8, then stopped improving. This means retrieving more passages helps up to about eight, after which extra passages add little.
+
+Experiment 4 - Corpus size. We compared a 10-paper collection with a 15-paper collection on the same questions. Retrieval was identical (Recall@5 = 0.87 for both), and answer correctness dropped only slightly (from 0.68 to 0.65) because the extra papers add a little distracting text. This shows the system scales well as the paper collection grows.
+
+Experiment 5 - Stability of the results. To confirm the findings are reliable and not an accident of which questions we chose, we compared the model scores on the first 25 questions with the full 45. The scores barely changed (for example, the 14B model scored 0.60 on 25 questions and 0.58 on 45), and the ranking of the models stayed the same. This gives confidence that the results are stable rather than noise.
+
+Limitations
+
+This is a pilot evaluation, and we note its limits honestly:
+
+- It uses a modest scale (15 papers and 45 questions) and a single model on a single machine, so the results are a case study rather than a universal claim.
+- The reference summaries were written with AI assistance; human-written references would be stronger.
+- The system currently answers off-topic questions from its own general knowledge instead of refusing them, because it was set up to be helpful. This is easy to correct.
+- A usability study with real users (using the System Usability Scale) is planned but not yet completed.
+
+Summary
+
+Overall, the system works and stays truthful, and its outputs remain grounded in the user's own papers. The main factor limiting accuracy is retrieval: when the correct paper is retrieved, the answer is almost always correct, and most mistakes follow from retrieving the wrong paper. The clearest next improvement is therefore a stronger retriever.

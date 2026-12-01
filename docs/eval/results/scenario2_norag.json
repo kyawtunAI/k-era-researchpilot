@@ -1,0 +1,132 @@
+{
+  "model": "qwen2.5:14b",
+  "mode": "no-retrieval (model alone)",
+  "answers": [
+    {
+      "q": "Who are the authors of PaperQA?",
+      "expected": "Jakub Lala, Odhran O'Donoghue, Aleksandar Shtedritski, Sam Cox, Samuel G. Rodriques, Andrew D. White (Future House).",
+      "answer": "I don't have specific information about the authors of \"PaperQA.\" Could you provide more context or details about what PaperQA is and where it might have been published? This would help me in conducting a more accurate search for the correct authors."
+    },
+    {
+      "q": "Which research group or lab developed PaperQA?",
+      "expected": "Future House (with the Francis Crick Institute and collaborators).",
+      "answer": "I do not have specific information about which particular research group or lab developed \"PaperQA.\" Could you provide more context or details that might help me find the correct answer? Alternatively, if PaperQA is associated with a well-known institution or company, mentioning it could help narrow down the search."
+    },
+    {
+      "q": "What does the original RAG paper by Lewis et al. propose?",
+      "expected": "Retrieval-Augmented Generation: combining a parametric seq2seq generator with a non-parametric dense retriever over Wikipedia for knowledge-intensive NLP tasks.",
+      "answer": "The Retrieval-Augmented Generation (RAG) framework was proposed in a paper titled \"Retrieve and Read\" by Patrick Lewis, Sebastian Günlach, Barlas Oğuz, Naman Shukla, Varun Gangal, Yacine Jernite, and Emmanuel Kahembwe. The core idea behind RAG is to create a more effective method for question-answering systems that leverage external documents retrieved from a corpus of text.\n\nIn the original RAG paper, Lewis et al. propose an approach where machine learning models are trained to generate answers by reading relevant information retrieved from a set of documents rather than relying solely on memorizing training data during pre-training. The framework consists of two main components:\n\n1. **Retriever:** A neural model that searches through a large corpus and retrieves relevant documents or passages for each input query.\n2. **Reader:** Another neural model, often based on transformers, which reads the retrieved passages to generate answers.\n\nThe system is trained end-to-end using reinforcement learning with a retrieval component, where it learns to both retrieve the most informative passages as well as how to effectively use this information to generate coherent and accurate responses. This approach combines the strengths of retrieval-based methods (efficient access to relevant information) and generative models (ability to create fluent text).\n\nThe original RAG paper showcases that such an architecture can achieve significant improvements in performance on several benchmarks, especially when compared with purely end-to-end trained systems or traditional retrieval-only setups.\n\nFor a detailed understanding of the technical implementation and experimental results, it would be best to refer directly to the original \"Retrieve and Read\" paper published by the authors."
+    },
+    {
+      "q": "Which lab published the original Retrieval-Augmented Generation (RAG) paper?",
+      "expected": "Facebook AI Research (with University College London and NYU).",
+      "answer": "The original Retrieval-Augmented Generation (RAG) model was developed by researchers at Salesforce Research. The key paper describing this approach is titled \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.\""
+    },
+    {
+      "q": "What is ResearchAgent designed to do?",
+      "expected": "Automatically generate and iteratively refine research ideas from the scientific literature using LLMs and reviewing agents.",
+      "answer": "To accurately answer your question about what ResearchAgent is designed to do, I need more specific context or details regarding \"ResearchAgent.\" There isn't a widely recognized term or tool called \"ResearchAgent\" that everyone would know about without additional information. Could you provide more details on this term or the context in which it was mentioned?"
+    },
+    {
+      "q": "Which university is ResearchAgent primarily from?",
+      "expected": "KAIST (with Microsoft Research and DeepAuto.ai).",
+      "answer": "I don't have specific information about a \"ResearchAgent\" being primarily associated with a particular university. Could you please provide more details or context about what ResearchAgent refers to? This will help me in giving an accurate answer."
+    },
+    {
+      "q": "How many specialized agents does Agentic AutoSurvey use and what are they?",
+      "expected": "Four: Paper Search Specialist, Topic Mining & Clustering, Academic Survey Writer, and Quality Evaluator.",
+      "answer": "I don't have specific information about an entity called \"Agentic AutoSurvey\" or its specialized agents. This could be a hypothetical system or a newly developed tool that isn't widely documented yet. To provide accurate details, I would need more context or specifics about Agentic AutoSurvey and where this information can be found. Could you please clarify what Agentic AutoSurvey is or provide additional details?"
+    },
+    {
+      "q": "What paradigm does SciSage use for survey generation?",
+      "expected": "A reflect-when-you-write paradigm with a hierarchical multi-agent framework.",
+      "answer": "I don't have specific information about a \"SciSage\" paradigm or tool that is widely recognized in the context of survey generation. It's possible there might be some confusion with the term or an outdated reference. Could you provide more details or clarify your question? For example, if SciSage refers to a particular software or methodology used for creating surveys, additional context would help me give you an accurate answer."
+    },
+    {
+      "q": "What benchmark or dataset is released with SurveyForge?",
+      "expected": "SurveyBench.",
+      "answer": "I don't have specific information about a benchmark or dataset that was released specifically with \"SurveyForge.\" Could you provide more context about SurveyForge and what aspect of it you're interested in? This would help me to give you a more accurate answer. If SurveyForge is associated with a particular field or type of research, knowing this could also be helpful in finding the correct information."
+    },
+    {
+      "q": "According to Plaat et al.'s survey, what three capabilities define agentic LLMs?",
+      "expected": "They reason, act, and interact.",
+      "answer": "To provide an accurate answer based on your request regarding Plaat et al.'s survey about defining agentic LLMs (Large Language Models), I would need access to the specific details of their work. However, if we're referring to a common understanding derived from discussions in AI research communities around capabilities that define \"agentic\" models (models that exhibit more proactive or autonomous behavior), three typical categories often mentioned are:\n\n1. **Planning and Goal-Directed Behavior**: The ability to set goals and plan sequences of actions to achieve these goals autonomously.\n\n2. **Decision Making Under Uncertainty**: Capabilities in making decisions when there is incomplete information, including the ability to weigh different probabilities and outcomes effectively.\n\n3. **Adaptation and Learning from Feedback**: The capacity to learn from interactions and feedback and adapt behaviors accordingly over time.\n\nIf this answer does not match what Plaat et al. specifically mentioned, please provide more details about their work for a precise response."
+    },
+    {
+      "q": "What is the main goal of AutoSurvey?",
+      "expected": "To automatically write comprehensive literature surveys quickly in fast-moving fields like AI.",
+      "answer": "I don't have specific information about a system or tool called \"AutoSurvey\" without more context. Could you please provide more details or specify what aspect of AutoSurvey you're interested in? This will help me give you an accurate and helpful answer."
+    },
+    {
+      "q": "Which paper focuses on navigating academic literature specifically in data science?",
+      "expected": "Aytar et al., 'A Retrieval-Augmented Generation Framework for Academic Literature Navigation in Data Science.'",
+      "answer": "To provide an accurate answer to your query about which specific paper focuses on navigating academic literature specifically in data science, I would need more details or the exact title and context of such a paper. There are numerous papers that discuss methods for navigating academic literature within various fields, including data science, but without specifying the exact focus or characteristics you're looking for (such as year of publication, authors, scope, etc.), it's challenging to pinpoint one particular paper.\n\nIf you can provide more details about what aspects of navigating data science literature this paper should address—whether it's tools and techniques, best practices, systematic reviews, or something else—I could help narrow down the search. Otherwise, I recommend searching academic databases like Google Scholar, Crossref, or PubMed with specific keywords related to your interests within data science literature navigation."
+    },
+    {
+      "q": "What does the Co-Scientist system aim to accelerate?",
+      "expected": "Scientific discovery (an AI co-scientist to help generate and validate hypotheses).",
+      "answer": "To provide an accurate answer, I would need more specific information about what \"Co-Scientist\" refers to in this context. Could you please clarify or provide additional details about the Co-Scientist system? This will help me give you a precise and relevant response."
+    },
+    {
+      "q": "Which framework is designed for systematic review automation with junior and senior reviewer agents?",
+      "expected": "LatteReview.",
+      "answer": "I'm not aware of any specific research framework that is explicitly designed for systematic review automation using \"junior\" and \"senior\" reviewer agent roles based on the information available to me. However, there are several tools and platforms that aim to facilitate systematic reviews through automation or semi-automation, such as Rayyan, DistillerSR, and EPPI-Centre's Reference Management System.\n\nIf you are referring to a specific framework used within a particular research group or institution for this purpose, I would need more detailed information about the context or source of your question. Could you please provide additional details?"
+    },
+    {
+      "q": "What problem does the 'Beyond Text Matching' paper address?",
+      "expected": "Comprehensive research-paper evaluation using a multi-agent system that goes beyond surface text matching.",
+      "answer": "The \"Beyond Text Matching\" paper addresses the limitations of traditional text matching approaches in natural language processing (NLP). Traditional methods often focus on surface-level similarities between texts, such as exact matches or simple word overlaps, which can lead to poor performance when dealing with more complex tasks that require deeper understanding and semantic analysis. The paper aims to go beyond these basic matching techniques by incorporating advanced NLP methodologies and models that can capture nuanced meanings, contextual information, and the relationships between different parts of texts. This shift is intended to improve accuracy in applications such as question answering, machine translation, and dialogue systems where context plays a significant role. If you have more specific details about which paper you are referring to or need a particular aspect addressed, please provide additional information so I can give a more accurate answer."
+    },
+    {
+      "q": "Which paper describes automated literature review using NLP techniques and was written at a Bangladeshi institute?",
+      "expected": "'Automated Literature Review Using NLP Techniques and LLM-Based RAG' (Military Institute of Science and Technology, Dhaka).",
+      "answer": "I do not have specific information about which exact paper from a Bangladeshi institute describes an automated literature review using NLP techniques. To provide an accurate answer, I would need to search academic databases or repositories for papers matching this description. Without conducting such a search, I cannot name the correct paper. If you could provide more details like author names, publication year, or specific journal names, it might help in identifying the right paper."
+    },
+    {
+      "q": "What is SurveyX?",
+      "expected": "A system for academic survey automation via large language models.",
+      "answer": "I'm sorry, but I couldn't find any specific information about \"SurveyX\" that would help me provide an accurate answer to your query. Could it be a particular tool or platform for conducting surveys? Or perhaps you are referring to something within a specialized context like software development, market research, or another field? If possible, could you please provide more details or context so I can assist you better?"
+    },
+    {
+      "q": "How does retrieval help reduce hallucination in large language models?",
+      "expected": "By grounding generation in retrieved source passages so answers are supported by and attributable to real documents.",
+      "answer": "Retrieval-based methods play a crucial role in reducing hallucinations in large language models (LLMs). Hallucination refers to situations where the model generates information that is inconsistent with its training data or known facts, often introducing errors, contradictions, or false claims. Here’s how retrieval helps mitigate this issue:\n\n1. **Grounding Responses in Real Data**: By retrieving relevant documents or segments of text from a database or web corpus, retrieval-based systems can ensure that the generated responses are grounded in factual and contextually appropriate information rather than being purely speculative.\n\n2. **Fact Checking**: When dealing with specific queries or requests for information, retrieval enables the model to reference real data sources (like Wikipedia entries, news articles, etc.), thereby verifying the accuracy of its output before responding.\n\n3. **Contextual Understanding**: Retrieval systems can provide additional context from historical documents that might have been missed during training but are relevant to the current query or conversation thread, allowing the model to respond with a higher degree of relevance and correctness.\n\n4. **Reducing Bias and Unintended Outputs**: By basing responses on retrieved information rather than relying solely on learned patterns within its large dataset, retrieval can help reduce biases that may be present in training data and prevent generation of unsupported claims or harmful content.\n\n5. **Improving Coherence and Consistency**: Retrieval helps maintain coherence across multiple turns in a conversation by referring back to previous interactions or relevant external sources, ensuring that responses remain consistent with the broader context of the dialogue.\n\nIn summary, retrieval mechanisms enhance LLMs' ability to produce factual, coherent, and reliable outputs by grounding their responses in real-world data rather than relying solely on learned patterns from vast but potentially unverified datasets."
+    },
+    {
+      "q": "Which papers propose multi-agent frameworks for survey or review generation?",
+      "expected": "Agentic AutoSurvey, SciSage, LatteReview, and SurveyForge (and Beyond Text Matching for evaluation).",
+      "answer": "To answer your question about which papers propose multi-agent frameworks for survey or review generation, I need to clarify that there is a specific focus on \"multi-agent\" systems and the application of these systems in generating surveys or reviews. The field of multi-agent systems (MAS) involves research into how multiple autonomous software agents can interact with each other to solve complex problems. \n\nTo my knowledge, there isn't a well-known single study or set of papers that exclusively focus on using multi-agent frameworks for survey or review generation specifically. However, multi-agent systems are applied in various domains including collaborative filtering (for reviews), recommendation systems, and intelligent tutoring systems where multiple agents can collaborate to generate summaries or evaluations.\n\nIf you're interested in the application of MAS in generating content like surveys or reviews, I would recommend looking into academic databases such as Google Scholar, IEEE Xplore, ACM Digital Library, and ScienceDirect for papers that discuss multi-agent collaboration in natural language processing (NLP) tasks. Some keywords to use might include \"multi-agent systems,\" \"survey generation,\" \"review summarization,\" and \"collaborative filtering.\"\n\nIf you could provide more specific details or a particular context about the kind of surveys/reviews and the nature of the multi-agent framework, I can narrow down my search further."
+    },
+    {
+      "q": "Which of the papers are broad survey/review articles rather than concrete systems?",
+      "expected": "'A Survey on LLM-based Autonomous Agents' and 'Agentic Large Language Models, a survey.'",
+      "answer": "To provide an accurate answer to your question, I would need more specific details about the context and a list of the papers in question. Survey or review articles typically summarize existing research on a topic and discuss trends, developments, and challenges within that area. They generally do not present new systems but rather analyze various existing ones.\n\nIf you could provide me with the titles or topics covered by the papers you're referring to, I can help determine which are broad surveys or reviews."
+    },
+    {
+      "q": "What quality dimensions does AutoSurvey use to evaluate generated surveys?",
+      "expected": "Citation quality (recall, precision) and content quality (coverage, structure, relevance).",
+      "answer": "I don't have specific information about the exact quality dimensions that \"AutoSurvey\" uses to evaluate generated surveys, as this could vary depending on the context and the particular implementation of such a tool. Without more details about which specific version or instance of AutoSurvey is being referred to, I cannot provide an accurate answer.\n\nIf you can provide more context or specify what kind of survey generation software or system \"AutoSurvey\" refers to, I would be happy to help find the relevant information for you."
+    },
+    {
+      "q": "Which paper targets systematic reviews in the medical/clinical domain?",
+      "expected": "LatteReview (authors from Yale School of Medicine and Mayo Clinic).",
+      "answer": "To provide an accurate answer to your question about which specific paper targets systematic reviews in the medical/clinical domain, I would need more details or a specific context because there are many papers that could fit this description. Systematic reviews play a crucial role in evidence-based medicine and clinical research, and numerous studies focus on methodologies for conducting them, their applications, biases they encounter, and ways to improve their quality.\n\nIf you have a particular aspect of systematic reviews in the medical/clinical domain in mind (e.g., methodology, bias reduction, software tools for conducting systematic reviews), or if there's a specific year or author you're interested in, please provide more information so I can give you a more targeted and accurate answer."
+    },
+    {
+      "q": "What is the entity-centric knowledge store used for in ResearchAgent?",
+      "expected": "It is built from concept co-occurrences across papers to connect related work and enable cross-domain idea generation.",
+      "answer": "To provide an accurate answer regarding the entity-centric knowledge store used in ResearchAgent, I would need more specific details about what exactly \"ResearchAgent\" refers to and its technical specifications. There are many software tools and platforms with this name or a similar one. Without clear documentation or context about which particular ResearchAgent system is being referred to, it's challenging to give precise information.\n\nIn general terms, an entity-centric knowledge store in research-related contexts usually serves the purpose of organizing and retrieving information focused on specific entities (like people, organizations, places, concepts) that are significant within a field of study. This type of storage can help researchers efficiently manage data related to their work objects, enhancing search capabilities, analysis, and collaboration.\n\nIf you could provide more details about ResearchAgent or specify the context in which it is used, I would be better equipped to give a precise answer to your question."
+    },
+    {
+      "q": "Which survey paper about autonomous agents is from Renmin University of China?",
+      "expected": "'A Survey on Large Language Model based Autonomous Agents' by Lei Wang et al.",
+      "answer": "I don't have specific information about which survey papers on autonomous agents are associated with researchers at Renmin University of China without conducting a targeted search for such publications. To accurately answer this question, I would need to refer to academic databases or the university's publication records. If you provide more details like the year of publication or authors' names, I could offer a more precise response based on available data."
+    },
+    {
+      "q": "Which papers automate the writing of academic surveys?",
+      "expected": "AutoSurvey, Agentic AutoSurvey, SurveyX, SciSage, and SurveyForge.",
+      "answer": "To answer your question about papers that automate the writing of academic surveys, I need to specify that this is an evolving field and there might be several approaches or techniques discussed in different research contexts. Here's a summary based on recent trends:\n\n1. **Automated Survey Writing Using Natural Language Processing (NLP):** One approach involves using advanced NLP algorithms to analyze existing literature on a specific topic, summarize it, and then generate survey papers automatically. This method relies heavily on machine learning models trained to understand the structure of academic writing.\n\n2. **Crowdsourcing and Machine Learning:** Some research has explored combining human-generated insights with machine learning techniques to create more comprehensive surveys. For example, crowdsourcing platforms can be used to gather expert opinions which are then processed by machine learning algorithms to synthesize a survey paper.\n\n3. **Generative Models for Survey Generation:** Recent advancements in generative models like transformers and GPT-like architectures have been applied to the creation of academic content, including surveys. These models can generate human-like text based on input data or prompts related to specific research topics.\n\n4. **Literature Review Automation Tools:** Various tools and software are being developed that use AI to automate parts of the literature review process, which is foundational for writing a survey paper. These tools help in summarizing large volumes of data and identifying trends and gaps in the existing literature.\n\nTo find specific papers on this topic, you might want to search academic databases such as Google Scholar, IEEE Xplore, or ACM Digital Library with keywords like \"automated survey writing,\" \"machine learning for literature review,\" and \"academic paper generation using AI.\"\n\nIf you are looking for a more precise list of papers or need information beyond these general trends, please specify the exact focus area or provide additional details about what aspect of automated academic survey writing interests you most."
+    }
+  ],
+  "note": "Grade correctness by independent judge; compare with full-RAG chat_graded.json."
+}

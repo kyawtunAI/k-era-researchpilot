@@ -1,0 +1,10 @@
+{
+  "papers_in_table": 10,
+  "papers_total": 15,
+  "substantive_cells_graded": 39,
+  "correct": 33,
+  "wrong": 6,
+  "cell_accuracy": 0.846,
+  "findings": "Problem/Method cells were largely accurate (~18/20). Errors were cross-paper confusion among the many similar survey systems: PaperQA mislabeled as a survey-generation tool; SurveyX/SURVEYFORGE contributions conflated; one dataset name unverifiable. The table also dropped 5 of 15 papers and had a ragged column in two rows.",
+  "note": "Graded by independent judge against known paper facts."
+}

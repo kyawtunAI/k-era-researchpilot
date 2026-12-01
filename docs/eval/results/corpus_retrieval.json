@@ -1,0 +1,5 @@
+{
+  "n_questions": 37,
+  "recall@5_15papers": 0.865,
+  "recall@5_10papers": 0.865
+}

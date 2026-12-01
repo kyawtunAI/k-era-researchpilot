@@ -1,0 +1,10 @@
+{
+  "answer_correctness_strict": 0.6,
+  "answer_correctness_partialcredit": 0.64,
+  "faithfulness": 0.88,
+  "n_hallucinated_misattributions": 3,
+  "abstain_acknowledged": 0.3,
+  "abstain_strict": 0.1,
+  "n_questions": 25,
+  "note": "Graded by independent judge (a stronger model than the app-under-test qwen2.5:14b). Most errors trace to retrieval picking the wrong paper; 3 answers confidently misattributed facts (hallucination). Off-corpus abstention is weak because the chat prompt is designed to be maximally helpful."
+}

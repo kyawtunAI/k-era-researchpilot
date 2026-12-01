@@ -1,0 +1,19 @@
+{
+  "method": "LLM-as-a-judge (independent judge, NOT human). Scores 1-5.",
+  "gaps": {
+    "n": 3,
+    "validity_mean": 4,
+    "usefulness_mean": 3.67
+  },
+  "summaries": {
+    "n": 5,
+    "coverage_mean": 4.8,
+    "faithfulness_mean": 5
+  },
+  "report": {
+    "coverage": 3,
+    "coherence": 4,
+    "citation_accuracy": 4
+  },
+  "caveats": "LLM judges tend toward leniency; scores complement (not replace) the automatic metrics. Report covered 6 of 15 papers explicitly (coverage=3). Summaries judged on 5 well-known papers where ground truth is reliable."
+}

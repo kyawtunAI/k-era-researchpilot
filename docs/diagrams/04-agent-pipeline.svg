@@ -1,0 +1,77 @@
+<svg viewBox="0 0 940 640" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" role="img">
+<title>Multi-Agent Pipeline — Parallel and Sequential Execution</title>
+<desc>Retrieval runs first, then papers are summarized in parallel, comparison and gap detection run in parallel, and the report runs last.</desc>
+<rect x="0" y="0" width="940" height="640" fill="#ffffff"/>
+<defs>
+<marker id="a" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/></marker>
+</defs>
+
+<text x="470" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Multi-Agent Pipeline — Parallel &amp; Sequential</text>
+
+<text x="30" y="92" font-size="11" font-weight="700" fill="#475569">STEP 1</text>
+<text x="30" y="106" font-size="10" fill="#94a3b8">sequential</text>
+<text x="30" y="208" font-size="11" font-weight="700" fill="#047857">STEP 2</text>
+<text x="30" y="222" font-size="10" fill="#10b981">parallel</text>
+<text x="30" y="338" font-size="11" font-weight="700" fill="#047857">STEP 3</text>
+<text x="30" y="352" font-size="10" fill="#10b981">parallel</text>
+<text x="30" y="452" font-size="11" font-weight="700" fill="#475569">STEP 4</text>
+<text x="30" y="466" font-size="10" fill="#94a3b8">sequential</text>
+
+<rect x="370" y="60" width="200" height="58" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="470" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Retrieval Agent</text>
+<text x="470" y="104" text-anchor="middle" font-size="11" fill="#64748b">runs first — gets paper chunks</text>
+
+<g stroke="#10b981" stroke-width="2" marker-end="url(#a)" fill="none">
+<path d="M470 118 L230 168"/>
+<path d="M470 118 L470 168"/>
+<path d="M470 118 L710 168"/>
+</g>
+
+<g>
+<rect x="140" y="170" width="180" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="230" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Summarize Paper 1</text>
+<text x="230" y="215" text-anchor="middle" font-size="10.5" fill="#059669">at the same time</text>
+<rect x="380" y="170" width="180" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="470" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Summarize Paper 2</text>
+<text x="470" y="215" text-anchor="middle" font-size="10.5" fill="#059669">at the same time</text>
+<rect x="620" y="170" width="180" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="710" y="197" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Summarize Paper 3</text>
+<text x="710" y="215" text-anchor="middle" font-size="10.5" fill="#059669">at the same time</text>
+</g>
+
+<g stroke="#64748b" stroke-width="2" fill="none">
+<path d="M230 234 L230 262"/>
+<path d="M470 234 L470 262"/>
+<path d="M710 234 L710 262"/>
+<path d="M230 262 L710 262"/>
+</g>
+<g stroke="#10b981" stroke-width="2" marker-end="url(#a)" fill="none">
+<path d="M350 262 L350 298"/>
+<path d="M590 262 L590 298"/>
+</g>
+
+<rect x="250" y="300" width="200" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="350" y="327" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Comparison Agent</text>
+<text x="350" y="345" text-anchor="middle" font-size="10.5" fill="#059669">compares methods/results</text>
+<rect x="490" y="300" width="200" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="590" y="327" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Gap Detection Agent</text>
+<text x="590" y="345" text-anchor="middle" font-size="10.5" fill="#059669">finds research gaps</text>
+
+<g stroke="#64748b" stroke-width="2" fill="none">
+<path d="M350 364 L350 392"/>
+<path d="M590 364 L590 392"/>
+<path d="M350 392 L590 392"/>
+</g>
+<path d="M470 392 L470 418" stroke="#64748b" stroke-width="2" marker-end="url(#a)" fill="none"/>
+
+<rect x="370" y="420" width="200" height="58" rx="10" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="470" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Report Agent</text>
+<text x="470" y="464" text-anchor="middle" font-size="11" fill="#64748b">runs last — waits for all</text>
+
+<rect x="250" y="520" width="440" height="86" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="270" y="544" font-size="12" font-weight="700" fill="#334155">Legend</text>
+<rect x="270" y="556" width="16" height="16" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="294" y="569" font-size="11" fill="#475569">Sequential — must wait for the previous step</text>
+<rect x="270" y="580" width="16" height="16" rx="4" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="294" y="593" font-size="11" fill="#475569">Parallel — runs at the same time (no dependency)</text>
+</svg>

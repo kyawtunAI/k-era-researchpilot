@@ -1,0 +1,6 @@
+{
+  "n_questions": 37,
+  "correctness_10papers": 0.676,
+  "correctness_15papers": 0.649,
+  "grading": "auto keyword (identical for both, so the comparison is fair)"
+}

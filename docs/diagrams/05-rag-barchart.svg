@@ -1,0 +1,34 @@
+<svg viewBox="0 0 860 460" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Value of retrieval: RAG vs no-RAG</title>
+<desc>Bar chart of answer correctness with and without retrieval: full system with retrieval = 0.60, model alone without retrieval = 0.04.</desc>
+<rect x="0" y="0" width="860" height="460" fill="#ffffff"/>
+<!-- gridlines + y labels (0 to 0.6) -->
+<g font-size="18" fill="#333333">
+<line x1="150" y1="390" x2="820" y2="390" stroke="#333333" stroke-width="2"/>
+<line x1="150" y1="60"  x2="150" y2="390" stroke="#333333" stroke-width="2"/>
+<line x1="150" y1="335" x2="820" y2="335" stroke="#dddddd"/><text x="135" y="341" text-anchor="end">0.1</text>
+<line x1="150" y1="280" x2="820" y2="280" stroke="#dddddd"/><text x="135" y="286" text-anchor="end">0.2</text>
+<line x1="150" y1="225" x2="820" y2="225" stroke="#dddddd"/><text x="135" y="231" text-anchor="end">0.3</text>
+<line x1="150" y1="170" x2="820" y2="170" stroke="#dddddd"/><text x="135" y="176" text-anchor="end">0.4</text>
+<line x1="150" y1="115" x2="820" y2="115" stroke="#dddddd"/><text x="135" y="121" text-anchor="end">0.5</text>
+<line x1="150" y1="60"  x2="820" y2="60"  stroke="#dddddd"/><text x="135" y="66"  text-anchor="end">0.6</text>
+<text x="135" y="396" text-anchor="end">0.0</text>
+</g>
+<!-- bars: 0.60->h330(y60); 0.04->h22(y368); scale 550px/1.0 -->
+<g stroke="#333333" stroke-width="1.5">
+<rect x="255" y="60"  width="170" height="330" fill="#555555"/>
+<rect x="565" y="368" width="170" height="22"  fill="#cfcfcf"/>
+</g>
+<!-- value labels -->
+<g font-size="24" font-weight="700" fill="#000000" text-anchor="middle">
+<text x="340" y="48">0.60</text>
+<text x="650" y="356">0.04</text>
+</g>
+<!-- x labels -->
+<g font-size="20" fill="#111111" text-anchor="middle">
+<text x="340" y="418">Full system (RAG)</text>
+<text x="650" y="418">Model alone (no RAG)</text>
+</g>
+<!-- y axis title -->
+<text x="46" y="230" font-size="20" fill="#111111" text-anchor="middle" transform="rotate(-90 46 230)">Answer correctness</text>
+</svg>

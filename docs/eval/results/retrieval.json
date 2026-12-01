@@ -1,0 +1,736 @@
+{
+  "project_id": 14,
+  "n_questions": 25,
+  "by_k": {
+    "3": {
+      "recall_at_k": 0.68,
+      "mrr": 0.553,
+      "per_question": [
+        {
+          "q": "Who are the authors of PaperQA?",
+          "relevant": [
+            26
+          ],
+          "retrieved": [
+            38,
+            22,
+            26
+          ],
+          "hit": true,
+          "first_rank": 3
+        },
+        {
+          "q": "Which research group or lab developed PaperQA?",
+          "relevant": [
+            26
+          ],
+          "retrieved": [
+            38,
+            27,
+            38
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What does the original RAG paper by Lewis et al. propose?",
+          "relevant": [
+            28
+          ],
+          "retrieved": [
+            38,
+            28,
+            28
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "Which lab published the original Retrieval-Augmented Generation (RAG) paper?",
+          "relevant": [
+            28
+          ],
+          "retrieved": [
+            37,
+            38,
+            26
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What is ResearchAgent designed to do?",
+          "relevant": [
+            27
+          ],
+          "retrieved": [
+            20,
+            40,
+            20
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "Which university is ResearchAgent primarily from?",
+          "relevant": [
+            27
+          ],
+          "retrieved": [
+            24,
+            27,
+            24
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "How many specialized agents does Agentic AutoSurvey use and what are they?",
+          "relevant": [
+            37
+          ],
+          "retrieved": [
+            40,
+            40,
+            40
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What paradigm does SciSage use for survey generation?",
+          "relevant": [
+            35
+          ],
+          "retrieved": [
+            38,
+            35,
+            35
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "What benchmark or dataset is released with SurveyForge?",
+          "relevant": [
+            39
+          ],
+          "retrieved": [
+            39,
+            39,
+            39
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "According to Plaat et al.'s survey, what three capabilities define agentic LLMs?",
+          "relevant": [
+            40
+          ],
+          "retrieved": [
+            40,
+            40,
+            40
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What is the main goal of AutoSurvey?",
+          "relevant": [
+            22
+          ],
+          "retrieved": [
+            20,
+            40,
+            20
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "Which paper focuses on navigating academic literature specifically in data science?",
+          "relevant": [
+            18
+          ],
+          "retrieved": [
+            18,
+            18,
+            37
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What does the Co-Scientist system aim to accelerate?",
+          "relevant": [
+            20
+          ],
+          "retrieved": [
+            20,
+            20,
+            20
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "Which framework is designed for systematic review automation with junior and senior reviewer agents?",
+          "relevant": [
+            25
+          ],
+          "retrieved": [
+            25,
+            25,
+            25
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What problem does the 'Beyond Text Matching' paper address?",
+          "relevant": [
+            24
+          ],
+          "retrieved": [
+            38,
+            22,
+            26
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "Which paper describes automated literature review using NLP techniques and was written at a Bangladeshi institute?",
+          "relevant": [
+            23
+          ],
+          "retrieved": [
+            23,
+            23,
+            23
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What is SurveyX?",
+          "relevant": [
+            38
+          ],
+          "retrieved": [
+            38,
+            39,
+            37
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "How does retrieval help reduce hallucination in large language models?",
+          "relevant": [
+            26,
+            28
+          ],
+          "retrieved": [
+            38,
+            26,
+            22
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "Which papers propose multi-agent frameworks for survey or review generation?",
+          "relevant": [
+            25,
+            35,
+            37,
+            39
+          ],
+          "retrieved": [
+            37,
+            37,
+            37
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "Which of the papers are broad survey/review articles rather than concrete systems?",
+          "relevant": [
+            40,
+            19
+          ],
+          "retrieved": [
+            38,
+            38,
+            39
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What quality dimensions does AutoSurvey use to evaluate generated surveys?",
+          "relevant": [
+            22
+          ],
+          "retrieved": [
+            39,
+            22,
+            39
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "Which paper targets systematic reviews in the medical/clinical domain?",
+          "relevant": [
+            25
+          ],
+          "retrieved": [
+            25,
+            23,
+            23
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What is the entity-centric knowledge store used for in ResearchAgent?",
+          "relevant": [
+            27
+          ],
+          "retrieved": [
+            27,
+            27,
+            27
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "Which survey paper about autonomous agents is from Renmin University of China?",
+          "relevant": [
+            19
+          ],
+          "retrieved": [
+            40,
+            40,
+            40
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "Which papers automate the writing of academic surveys?",
+          "relevant": [
+            35,
+            37,
+            38,
+            39,
+            22
+          ],
+          "retrieved": [
+            39,
+            22,
+            39
+          ],
+          "hit": true,
+          "first_rank": 1
+        }
+      ]
+    },
+    "5": {
+      "recall_at_k": 0.76,
+      "mrr": 0.571,
+      "per_question": [
+        {
+          "q": "Who are the authors of PaperQA?",
+          "relevant": [
+            26
+          ],
+          "retrieved": [
+            38,
+            22,
+            26,
+            38,
+            26
+          ],
+          "hit": true,
+          "first_rank": 3
+        },
+        {
+          "q": "Which research group or lab developed PaperQA?",
+          "relevant": [
+            26
+          ],
+          "retrieved": [
+            38,
+            27,
+            38,
+            38,
+            38
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What does the original RAG paper by Lewis et al. propose?",
+          "relevant": [
+            28
+          ],
+          "retrieved": [
+            38,
+            28,
+            28,
+            22,
+            24
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "Which lab published the original Retrieval-Augmented Generation (RAG) paper?",
+          "relevant": [
+            28
+          ],
+          "retrieved": [
+            37,
+            38,
+            26,
+            22,
+            18
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What is ResearchAgent designed to do?",
+          "relevant": [
+            27
+          ],
+          "retrieved": [
+            20,
+            40,
+            20,
+            27,
+            20
+          ],
+          "hit": true,
+          "first_rank": 4
+        },
+        {
+          "q": "Which university is ResearchAgent primarily from?",
+          "relevant": [
+            27
+          ],
+          "retrieved": [
+            24,
+            27,
+            24,
+            24,
+            24
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "How many specialized agents does Agentic AutoSurvey use and what are they?",
+          "relevant": [
+            37
+          ],
+          "retrieved": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What paradigm does SciSage use for survey generation?",
+          "relevant": [
+            35
+          ],
+          "retrieved": [
+            38,
+            35,
+            35,
+            22,
+            39
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "What benchmark or dataset is released with SurveyForge?",
+          "relevant": [
+            39
+          ],
+          "retrieved": [
+            39,
+            39,
+            39,
+            39,
+            35
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "According to Plaat et al.'s survey, what three capabilities define agentic LLMs?",
+          "relevant": [
+            40
+          ],
+          "retrieved": [
+            40,
+            40,
+            40,
+            19,
+            19
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What is the main goal of AutoSurvey?",
+          "relevant": [
+            22
+          ],
+          "retrieved": [
+            20,
+            40,
+            20,
+            19,
+            40
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "Which paper focuses on navigating academic literature specifically in data science?",
+          "relevant": [
+            18
+          ],
+          "retrieved": [
+            18,
+            18,
+            37,
+            18,
+            39
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What does the Co-Scientist system aim to accelerate?",
+          "relevant": [
+            20
+          ],
+          "retrieved": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "Which framework is designed for systematic review automation with junior and senior reviewer agents?",
+          "relevant": [
+            25
+          ],
+          "retrieved": [
+            25,
+            25,
+            25,
+            25,
+            25
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What problem does the 'Beyond Text Matching' paper address?",
+          "relevant": [
+            24
+          ],
+          "retrieved": [
+            38,
+            22,
+            26,
+            39,
+            24
+          ],
+          "hit": true,
+          "first_rank": 5
+        },
+        {
+          "q": "Which paper describes automated literature review using NLP techniques and was written at a Bangladeshi institute?",
+          "relevant": [
+            23
+          ],
+          "retrieved": [
+            23,
+            23,
+            23,
+            23,
+            23
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What is SurveyX?",
+          "relevant": [
+            38
+          ],
+          "retrieved": [
+            38,
+            39,
+            37,
+            38,
+            38
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "How does retrieval help reduce hallucination in large language models?",
+          "relevant": [
+            26,
+            28
+          ],
+          "retrieved": [
+            38,
+            26,
+            22,
+            38,
+            22
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "Which papers propose multi-agent frameworks for survey or review generation?",
+          "relevant": [
+            25,
+            35,
+            37,
+            39
+          ],
+          "retrieved": [
+            37,
+            37,
+            37,
+            39,
+            39
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "Which of the papers are broad survey/review articles rather than concrete systems?",
+          "relevant": [
+            40,
+            19
+          ],
+          "retrieved": [
+            38,
+            38,
+            39,
+            37,
+            39
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "What quality dimensions does AutoSurvey use to evaluate generated surveys?",
+          "relevant": [
+            22
+          ],
+          "retrieved": [
+            39,
+            22,
+            39,
+            22,
+            22
+          ],
+          "hit": true,
+          "first_rank": 2
+        },
+        {
+          "q": "Which paper targets systematic reviews in the medical/clinical domain?",
+          "relevant": [
+            25
+          ],
+          "retrieved": [
+            25,
+            23,
+            23,
+            25,
+            25
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "What is the entity-centric knowledge store used for in ResearchAgent?",
+          "relevant": [
+            27
+          ],
+          "retrieved": [
+            27,
+            27,
+            27,
+            27,
+            27
+          ],
+          "hit": true,
+          "first_rank": 1
+        },
+        {
+          "q": "Which survey paper about autonomous agents is from Renmin University of China?",
+          "relevant": [
+            19
+          ],
+          "retrieved": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "hit": false,
+          "first_rank": 0
+        },
+        {
+          "q": "Which papers automate the writing of academic surveys?",
+          "relevant": [
+            35,
+            37,
+            38,
+            39,
+            22
+          ],
+          "retrieved": [
+            39,
+            22,
+            39,
+            37,
+            22
+          ],
+          "hit": true,
+          "first_rank": 1
+        }
+      ]
+    }
+  }
+}

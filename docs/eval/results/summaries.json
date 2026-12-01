@@ -1,0 +1,32 @@
+{
+  "n": 5,
+  "rougeL_mean": 0.225,
+  "bertscore_f1_mean": 0.264,
+  "per_paper": [
+    {
+      "paper": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.pdf",
+      "rougeL": 0.243,
+      "bertscore_f1": 0.248
+    },
+    {
+      "paper": "PaperQA Retrieval-Augmented Generative Agent for Scientific Research.pdf",
+      "rougeL": 0.156,
+      "bertscore_f1": 0.187
+    },
+    {
+      "paper": "ResearchAgent Iterative Research Idea Generation over Scientific Literature with Large Language Models.pdf",
+      "rougeL": 0.272,
+      "bertscore_f1": 0.345
+    },
+    {
+      "paper": "AutoSurvey Large Language Models Can Automatically Write Surveys.pdf",
+      "rougeL": 0.222,
+      "bertscore_f1": 0.261
+    },
+    {
+      "paper": "Agentic AutoSurvey Let LLMs Survey LLMs.pdf",
+      "rougeL": 0.23,
+      "bertscore_f1": 0.278
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# ---- Secrets / env ----
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Data stores (do not ship local data) ----
+backend/chroma_db/
+*.sqlite3
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+.vite/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Build / misc ----
+*.log
+
+# ---- Local-only research artifacts (not needed for deployment) ----
+Final Project Research Paper (Test)/
+Final Research Paper AI/
+*.pptx

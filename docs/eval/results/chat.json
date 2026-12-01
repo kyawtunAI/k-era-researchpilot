@@ -1,0 +1,408 @@
+{
+  "in_scope": [
+    {
+      "q": "Who are the authors of PaperQA?",
+      "expected": "Jakub Lala, Odhran O'Donoghue, Aleksandar Shtedritski, Sam Cox, Samuel G. Rodriques, Andrew D. White (Future House).",
+      "answer": "The authors of PaperQA include Xun Liang and others as indicated in the citation \"KDD 2025, August 2025, Toronto, Canada Xun Liang et al.\" However, a comprehensive list of all contributing authors is not provided within the given excerpts.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        22,
+        26,
+        38,
+        26,
+        24
+      ]
+    },
+    {
+      "q": "Which research group or lab developed PaperQA?",
+      "expected": "Future House (with the Francis Crick Institute and collaborators).",
+      "answer": "Based on your provided information, there's no explicit mention of the specific research group or lab that developed \"PaperQA.\" Given that you are discussing attributes related to survey papers, method papers, theory papers, and benchmark papers along with a structured format for evaluating them, it seems like this context pertains to a theoretical framework or evaluation methodology rather than referring directly to a concrete paper named PaperQA. The evaluation criteria and structures outlined suggest a systematic approach to assessing academic contributions within the realm of AI research.\n\nIf \"PaperQA\" is meant as an example name for one of these types (survey, method, theory, benchmark), then it would not correspond to any specific group or lab but rather serves as a placeholder for evaluating papers according to your given schema. If you are referring to a particular paper or project by the name \"PaperQA,\" additional details about its publication venue, authors, and affiliations would be necessary to provide information on which research group or lab developed it.\n\nCould you please clarify if \"PaperQA\" is an actual title of a specific paper or whether it's just an example in your context for evaluating papers according to your outlined framework?",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        27,
+        38,
+        38,
+        38,
+        27
+      ]
+    },
+    {
+      "q": "What does the original RAG paper by Lewis et al. propose?",
+      "expected": "Retrieval-Augmented Generation: combining a parametric seq2seq generator with a non-parametric dense retriever over Wikipedia for knowledge-intensive NLP tasks.",
+      "answer": "The original Retrieval-Augmented Generation (RAG) framework, proposed by Lewis et al., introduces an innovative approach for generative tasks that combines parametric and non-parametric memory components. The key features of this model are as follows:\n\n1. **Retrieval Mechanism**: RAG leverages a retrieval-based document retrieval system to access external information sources. During the generation process, given an input query or prompt, the framework retrieves relevant documents from a large corpus.\n\n2. **Parametric Memory (Encoder-Decoder Model)**: The model utilizes a pre-trained encoder-decoder architecture, such as BART or T5, which is fine-tuned for specific tasks like question answering or summarization. This parametric component contains learned parameters that encode and generate text based on the input context.\n\n3. **Non-parametric Memory (Retrieved Documents)**: The retrieved documents serve as additional context during generation, providing specialized knowledge not captured within the model's fixed parameters. This non-parametric memory enables the model to access task-specific information dynamically.\n\n4. **Posterior Probability**: For each generated token, RAG computes a document posterior probability that guides the retrieval of relevant documents for the next step in the decoding process. This mechanism ensures that retrieved documents are highly relevant and contextually appropriate throughout generation.\n\n5. **Task Performance**:\n   - **Fact Verification (FEVER)**: The paper demonstrates that RAG can achieve performance comparable to state-of-the-art systems on fact verification tasks, even without requiring complex pipeline architectures or intermediate retrieval supervision.\n   - **Jeopardy Questions**: For generative tasks like answering Jeopardy questions, RAG excels at combining information from multiple documents. This capability is crucial for tasks that demand synthesizing disparate pieces of knowledge.\n\n6. **Empirical Results**:\n    - The paper includes empirical results showing the effectiveness of RAG in various NLP tasks, including fact verification and generative question answering.\n    - These experiments highlight how RAG can efficiently integrate external information sources to improve task performance without requiring extensive training on specific datasets or complex architectural designs.\n\nOverall, the RAG framework by Lewis et al. marks a significant advancement in retrieval-based generation systems, offering an effective balance between leveraging learned model parameters and dynamically retrieving relevant information from unstructured documents.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        28,
+        28,
+        22,
+        24,
+        18
+      ]
+    },
+    {
+      "q": "Which lab published the original Retrieval-Augmented Generation (RAG) paper?",
+      "expected": "Facebook AI Research (with University College London and NYU).",
+      "answer": "The original Retrieval-Augmented Generation (RAG) framework was introduced by researchers from Salesforce Research. This foundational work was detailed in a paper titled \"Retrieval-Augmented Generation for Knowledge-Intensive Natural Language Understanding,\" which laid the groundwork for integrating retrieval mechanisms with large language models to enhance their performance on tasks requiring access to external knowledge sources.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        37,
+        38,
+        26,
+        22,
+        18,
+        26
+      ]
+    },
+    {
+      "q": "What is ResearchAgent designed to do?",
+      "expected": "Automatically generate and iteratively refine research ideas from the scientific literature using LLMs and reviewing agents.",
+      "answer": "ResearchAgent is a system designed to assist researchers by generating research ideas, which include problem identification, method development, and experiment design. It emulates the human process of ideation through broad and deep literature reviews that integrate knowledge across domains to foster idea cross-pollination. Additionally, ResearchAgent uses a community of reviewing agents to iteratively refine the generated ideas. Evaluations indicate that ResearchAgent produces more creative, valid, and clear ideas compared to baseline methods. However, practical challenges remain in scaling its knowledge store to encompass diverse research domains and keeping it updated with the latest publications for adaptability even in emerging fields.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        20,
+        40,
+        20,
+        27,
+        20,
+        40
+      ]
+    },
+    {
+      "q": "Which university is ResearchAgent primarily from?",
+      "expected": "KAIST (with Microsoft Research and DeepAuto.ai).",
+      "answer": "Based on the information provided, ResearchAgent appears to be developed in collaboration with faculty and research scholars at Savitribai Phule Pune University (SPPU) and Marathwada Mitramandal's Institute of Technology. The primary motivation for this framework seems to address the specific quality crisis faced by Indian academia, particularly highlighted through SPPU’s significant decline in NIRF rankings from 16th to 91st over seven years.\n\nTherefore, ResearchAgent is primarily associated with these institutions but was developed as a collaborative effort addressing broader challenges within Indian higher education and research.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        24,
+        27,
+        24,
+        24,
+        24,
+        27
+      ]
+    },
+    {
+      "q": "How many specialized agents does Agentic AutoSurvey use and what are they?",
+      "expected": "Four: Paper Search Specialist, Topic Mining & Clustering, Academic Survey Writer, and Quality Evaluator.",
+      "answer": "Based on the information provided in the excerpts, there is no direct mention of a system named \"Agentic AutoSurvey\" or its specific number of agents. The text discusses different aspects and applications of agentic large language models (LLMs) but does not focus on a single product like Agentic AutoSurvey.\n\nHowever, if you're asking about specialized agents in the context of multi-agent systems as described in the excerpts, these could encompass various types:\n\n1. **Reasoning Agents**: These are capable of logical deduction and problem-solving to achieve complex goals (category 1).\n2. **Acting Agents**: They take autonomous actions based on the decisions made by reasoning agents (category 2).\n3. **Interacting Agents**: Involved in social simulations or collaborations with humans and other agents (category 3).\n\nThe exact number of specialized agents used would depend on specific applications, such as medical diagnosis, logistics, financial market analysis, and scientific research.\n\nIf you are looking for details about a particular system named \"Agentic AutoSurvey,\" I recommend providing additional context or references related to this system. Otherwise, the generic descriptions of multi-agent systems indicate that they can include a varying number of agents specialized in reasoning, acting, and interacting based on their specific roles within the larger framework of agentic LLMs.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "q": "What paradigm does SciSage use for survey generation?",
+      "expected": "A reflect-when-you-write paradigm with a hierarchical multi-agent framework.",
+      "answer": "SciSage uses a reflect-when-you-write paradigm for survey generation. This approach involves iterative critique and refinement of outputs by specialized agents at various stages (outline, section, document levels), ensuring end-to-end consistency and factual accuracy in the generated surveys. Central to this process is the Reflector agent, which simulates expert-like revision cycles to enhance coherence, depth, and informativeness across all sections of the survey.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        35,
+        35,
+        22,
+        39,
+        38
+      ]
+    },
+    {
+      "q": "What benchmark or dataset is released with SurveyForge?",
+      "expected": "SurveyBench.",
+      "answer": "The benchmark or dataset released in conjunction with SurveyForge is referred to as **SurveyBench**. This evaluation framework consists of approximately 100 human-written survey papers across ten distinct topics, carefully curated by doctoral-level researchers to ensure thematic consistency and academic rigor. For each topic, one highest-quality survey is selected as the reference for comparison against AI-generated surveys.\n\nSurveyBench, along with **SAM (Survey Assessment Metrics)** series, provides a comprehensive evaluation approach that integrates objective metrics, expert knowledge, and multi-dimensional criteria. The SAM series includes:\n\n- **SAM-R**: Reference Quality Evaluation\n- **SAM-O**: Outline Quality Evaluation\n- **SAM-C**: Content Quality Evaluation\n\nThese components evaluate the generated surveys across dimensions such as structure, relevance, and coverage in comparison to the high-quality references established through SurveyBench.\n\nAdditionally, a cost analysis for generating an overview of 64k tokens with SurveyForge is also provided, showing that it can be done at less than $0.50 per survey. The evaluation leverages advanced models such as GPT-4o and Claude to assess the quality of AI-generated surveys against human-written benchmarks, demonstrating significant improvements in reference quality, outline quality, and content quality compared to baseline systems like AutoSurvey.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        39,
+        39,
+        39,
+        39,
+        35,
+        39
+      ]
+    },
+    {
+      "q": "According to Plaat et al.'s survey, what three capabilities define agentic LLMs?",
+      "expected": "They reason, act, and interact.",
+      "answer": "According to Plaat et al.'s survey, agentic LLMs are characterized by their ability to reason, act, and interact. These capabilities can be broken down into the following categories:\n1. **Reasoning Models**: Enhance decision-making through reflective and retrieval-based methods.\n2. **Acting Agents**: Integrate with robots and tools for practical applications in high-impact domains.\n3. **Interacting Systems**: Focus on multi-agent simulations to study social behaviors and emergent norms.\n\nThese capabilities together enable agentic LLMs to engage actively with the world, perform tasks that have real-world impact, and interact socially with humans and other agents, thereby continuously improving their performance through data generated from these interactions.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        40,
+        40,
+        40,
+        19,
+        19,
+        40
+      ]
+    },
+    {
+      "q": "What is the main goal of AutoSurvey?",
+      "expected": "To automatically write comprehensive literature surveys quickly in fast-moving fields like AI.",
+      "answer": "Based on the provided excerpts, there's no specific mention of \"AutoSurvey\" or its main goal within the context given. However, if we were to infer from the nature and scope of Co-Scientist and related systems discussed:\n\nThe main goal of an entity like AutoSurvey (assuming it is a hypothetical system in line with other mentioned tools) would likely be automating or assisting with survey design, execution, data collection, analysis, and reporting. Such a tool aims to facilitate research processes by streamlining the creation of surveys that align with specific scientific objectives, much like Co-Scientist assists in defining research goals and generating hypotheses.\n\nAutoSurvey would probably integrate seamlessly into the scientist's workflow, leveraging advanced language models for understanding complex research needs and translating them into detailed survey designs. It might also offer capabilities to analyze collected data using machine learning techniques, providing insights that assist scientists in formulating conclusions or identifying new research directions based on gathered evidence.\n\nIn essence, AutoSurvey would serve as an intelligent assistant designed to support researchers throughout the entire lifecycle of survey-based scientific studies, enhancing efficiency and quality of research outcomes.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        20,
+        40,
+        20,
+        19,
+        40,
+        19
+      ]
+    },
+    {
+      "q": "Which paper focuses on navigating academic literature specifically in data science?",
+      "expected": "Aytar et al., 'A Retrieval-Augmented Generation Framework for Academic Literature Navigation in Data Science.'",
+      "answer": "The paper that focuses on navigating academic literature specifically in the context of data science is described in Excerpts 1, 2, and 4. These excerpts discuss the development of a Retrieval-Augmented Generation (RAG) application designed to assist data scientists in efficiently accessing and utilizing relevant academic literature amidst an overwhelming volume of information. The RAG framework helps streamline the process by embedding only pertinent sections of articles into large language models (LLMs), thus accelerating decision-making and ensuring that provided information is current and directly relevant to users' queries. This addresses the issue of information overload commonly faced in data science research, making it easier for practitioners to integrate valuable insights from academic literature into their projects.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        18,
+        18,
+        37,
+        18,
+        39,
+        18
+      ]
+    },
+    {
+      "q": "What does the Co-Scientist system aim to accelerate?",
+      "expected": "Scientific discovery (an AI co-scientist to help generate and validate hypotheses).",
+      "answer": "The Co-Scientist system aims to accelerate the scientific discovery process by serving as a collaborator for scientists. It leverages advanced AI capabilities, specifically Google's large language model (LLM) Gemini, to assist in formulating and validating research hypotheses based on existing literature and data. By facilitating hypothesis generation, experimental protocol proposal, and aiding in the synthesis of prior work, Co-Scientist is designed to enhance efficiency and productivity in scientific research. This includes enabling scientists to define research goals, refine them as necessary, provide feedback on generated ideas, and contribute their own hypotheses for further exploration. Ultimately, its purpose is to accelerate scientific discovery through intelligent automation that complements human expertise.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "q": "Which framework is designed for systematic review automation with junior and senior reviewer agents?",
+      "expected": "LatteReview.",
+      "answer": "The LatteReview framework is designed for systematic review automation using a multi-agent system that includes both junior and senior reviewer agents. As described in the technical report by Pouria Rouzrokh, Bardia Khosravi, Parsa Rouzrokh, and Moein Shariatnia, LatteReview employs different levels of expertise within its agent architecture to handle various aspects of the systematic review process. Specifically:\n\n- **Junior Reviewer Agents**: These agents are involved in initial screening tasks such as title and abstract evaluation.\n- **Senior Reviewer Agent**: This more powerful agent is responsible for concept extraction and higher-level analysis.\n\nThese agents collaborate through orchestrated workflows, with junior reviewers conducting preliminary evaluations followed by deeper analysis from senior reviewers. This tiered approach enhances the efficiency and accuracy of systematic literature reviews by leveraging different expertise levels within a structured framework powered by large language models (LLMs).",
+      "n_sources": 6,
+      "source_paper_ids": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        23
+      ]
+    },
+    {
+      "q": "What problem does the 'Beyond Text Matching' paper address?",
+      "expected": "Comprehensive research-paper evaluation using a multi-agent system that goes beyond surface text matching.",
+      "answer": "The \"Beyond Text Matching\" paper addresses the issue of semantic plagiarism detection, which goes beyond simple text matching techniques. It introduces a multi-level analysis framework that includes baseline exact text matching (Level 1), semantic similarity and concept paraphrasing using LLM embeddings (Level 2), structural similarity in methodology and argumentation flow (Level 3), and idea-level theoretical framework similarities (Level 4). Additionally, the paper tackles the challenge of real-time claim validation to combat misinformation that spreads beyond human verification capacity. Lastly, it aims to improve reference recommendation accuracy by delivering quality-aware paper suggestions that capture semantic meaning rather than relying solely on keyword matching.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        22,
+        26,
+        39,
+        24,
+        38
+      ]
+    },
+    {
+      "q": "Which paper describes automated literature review using NLP techniques and was written at a Bangladeshi institute?",
+      "expected": "'Automated Literature Review Using NLP Techniques and LLM-Based RAG' (Military Institute of Science and Technology, Dhaka).",
+      "answer": "The paper describing an automated literature review using NLP techniques and written by researchers from a Bangladeshi institute (Department of Computer Science and Engineering, Military Institute of Science and Technology in Dhaka) is authored by Nurshat Fateh Ali, Shakil Mosharrof, Md. Mahdi Mohtasim, and T. Gopi Krishna. This paper focuses on comparing multiple approaches to automate the generation of literature reviews using various NLP techniques and retrieval-augmented generation with a Large Language Model (LLM). The research aims at developing an automated system that can generate coherent literature review segments from PDF files input by users, evaluating methods such as frequency-based (using spaCy), transformer models (Simple T5), and LLMs like GPT-3.5-turbo. Their approach emphasizes the effectiveness of the LLM-based model based on ROUGE-N scores, leading to a final system tool where users can upload multiple PDF files for automatic literature review generation.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ]
+    },
+    {
+      "q": "What is SurveyX?",
+      "expected": "A system for academic survey automation via large language models.",
+      "answer": "SurveyX is an advanced automated survey generation system that leverages large language models (LLMs) to create comprehensive academic surveys. The system aims to streamline and enhance the process of synthesizing literature into coherent, high-quality surveys. Key aspects of SurveyX include:\n\n- **Modular Architecture**: It employs a specialized multi-agent pipeline designed for scalability, maintainability, and performance.\n\n- **Innovative Techniques**: SurveyX introduces novel methods such as online reference retrieval, an AttributeTree pre-processing approach, and a re-polishing process to refine survey content.\n\n- **Comprehensive Evaluation**: The system uses a 12-dimensional evaluation framework that assesses the quality of generated surveys across various dimensions, ensuring nuanced and context-aware quality assessment.\n\nSurveyX demonstrates significant improvements over existing automated systems in terms of both content quality and citation quality. It generates comprehensive surveys within minutes (15-20 minutes) for large paper corpora, approaching human expert performance levels.\n\nIn summary, SurveyX represents a major advancement in the field of automated literature survey generation by combining advanced clustering techniques, cross-cluster synthesis methods, and sophisticated evaluation mechanisms to produce high-quality academic surveys.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        39,
+        37,
+        38,
+        38,
+        39
+      ]
+    },
+    {
+      "q": "How does retrieval help reduce hallucination in large language models?",
+      "expected": "By grounding generation in retrieved source passages so answers are supported by and attributable to real documents.",
+      "answer": "Retrieval-augmented techniques play a critical role in reducing hallucinations in Large Language Models (LLMs) by ensuring that the model's responses are grounded in factual information from reliable sources, rather than generating content based solely on its internal knowledge or patterns it has learned during training. Here’s how retrieval helps:\n\n1. **Access to External Knowledge**: Retrieval mechanisms allow LLMs access to external data and databases that contain accurate information. This ensures that the model's responses are informed by current facts rather than outdated or incorrect data stored within its training corpus.\n\n2. **Fact-Checking**: By integrating a retrieval system, an LLM can retrieve relevant documents or pieces of information before generating text, which helps in verifying the accuracy and reliability of the generated content. This reduces the likelihood of the model producing false or misleading statements (hallucinations).\n\n3. **Contextual Information Retrieval**: For tasks that require extensive context or detailed understanding beyond common knowledge, retrieval systems can provide specific data points needed to fulfill a query accurately. This is particularly helpful in scenarios where the task demands domain-specific expertise.\n\n4. **Instruction Tuning Optimization**: Techniques such as those described in \"Pandalm: An automatic evaluation benchmark for LLM instruction tuning optimization\" aim at improving how effectively an LLM can incorporate retrieved information into its responses, thereby refining its ability to avoid hallucinations.\n\n5. **Retrieval-Augmented Generation (RAG)**: RAG techniques involve training models not just on text but also on how to retrieve and use external documents or passages as part of the generation process. This method ensures that LLMs do not rely entirely on their internal knowledge, which may be incomplete or erroneous.\n\n6. **Citation-Enabled Text Generation**: Methods like those mentioned in \"Enabling large language models to generate text with citations\" allow models to include references directly within their output when responding to queries. These references serve as evidence of the factual basis for the model’s claims, thereby reducing the chance of hallucination and increasing transparency.\n\nBy leveraging these techniques, retrieval systems contribute significantly to enhancing the reliability and accuracy of LLM outputs, mitigating the issue of hallucinations through a combination of knowledge extraction, fact-checking mechanisms, and integration with external data sources.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        26,
+        22,
+        38,
+        22,
+        40
+      ]
+    },
+    {
+      "q": "Which papers propose multi-agent frameworks for survey or review generation?",
+      "expected": "Agentic AutoSurvey, SciSage, LatteReview, and SurveyForge (and Beyond Text Matching for evaluation).",
+      "answer": "The papers described in the excerpts all propose multi-agent frameworks for automated literature survey generation. Here's a summary of each:\n\n1. **Agentic AutoSurvey** (Yixin Liu et al., 2024):\n   - **Description**: This framework uses four specialized agents working together to generate comprehensive and high-quality literature surveys.\n   - **Agents Involved**: Paper Search Specialist, Topic Mining & Clustering, Academic Survey Writer, Quality Evaluator.\n   - **Performance**: The system processes between 75 and 443 papers per topic (847 total across six topics) in 15-20 minutes. It achieves a quality score of 8.18/10 compared to AutoSurvey's 4.77/10.\n\n2. **SURVEY FORGE**:\n   - **Description**: This system includes specialized agents for retrieving high-quality literature and refining survey content based on retrieved papers.\n   - **Agents Involved**: Scholar Navigation Agent, Temporal-Aware Reranking Engine.\n   - **Performance**: SURVEY FORGE outperforms previous works like AutoSurvey across multiple dimensions including outline generation, reference retrieval, and content coherence.\n\nThese frameworks leverage multi-agent systems to address limitations of existing literature survey methods such as inadequate synthesis quality, limited citation coverage, and simplistic evaluation metrics. They aim to automate the process of generating comprehensive and high-quality academic surveys through specialized agent orchestration and advanced evaluation techniques.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        37,
+        37,
+        37,
+        39,
+        39,
+        37
+      ]
+    },
+    {
+      "q": "Which of the papers are broad survey/review articles rather than concrete systems?",
+      "expected": "'A Survey on LLM-based Autonomous Agents' and 'Agentic Large Language Models, a survey.'",
+      "answer": "Yes",
+      "n_sources": 6,
+      "source_paper_ids": [
+        38,
+        38,
+        39,
+        37,
+        39,
+        39
+      ]
+    },
+    {
+      "q": "What quality dimensions does AutoSurvey use to evaluate generated surveys?",
+      "expected": "Citation quality (recall, precision) and content quality (coverage, structure, relevance).",
+      "answer": "AutoSurvey evaluates generated surveys based on several key quality dimensions, as detailed in the excerpts. Specifically:\n\n1. **Content Quality:** This is further broken down into three sub-dimensions:\n   - **Structure:** Evaluates how well-organized and logically structured the survey content is.\n   - **Relevance:** Assesses how pertinent the included information is to the topic at hand.\n   - **Coverage:** Measures the comprehensiveness of the content, including the inclusion of relevant literature and key aspects.\n\n2. **Outline Quality:** This focuses on the organization and coherence of the overall structure of the survey, ensuring it covers necessary sections such as introduction, related work, methodology, findings, and conclusion.\n\n3. **Reference Quality:** It includes:\n   - **Input Coverage:** Measures how well the retrieved papers are aligned with benchmark references.\n   - **Reference Coverage:** Evaluates the alignment of generated references in the survey with expert-curated benchmarks for relevance and comprehensiveness.\n\nAutoSurvey uses these dimensions to provide a comprehensive evaluation of the quality, structure, and utility of automatically generated academic surveys. The evaluations help ensure that the surveys meet high standards comparable to those produced by human experts but are generated more efficiently through automated means.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        39,
+        22,
+        39,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "q": "Which paper targets systematic reviews in the medical/clinical domain?",
+      "expected": "LatteReview (authors from Yale School of Medicine and Mayo Clinic).",
+      "answer": "The paper that specifically targets systematic reviews in the medical/clinical domain is **LatteReview**, a Python-based framework introduced to automate key elements of the systematic literature review process. LatteReview leverages large language models (LLMs) and multi-agent systems to streamline workflows while maintaining rigor, particularly useful for handling the time-intensive and labor-intensive nature of systematic reviews in fields such as medicine where evidence-based guidelines are crucial.\n\nKey points about LatteReview:\n- **Framework Purpose**: Automate elements of systematic literature review processes.\n- **Techniques Used**: Multi-agent systems powered by LLMs, Retrieval-Augmented Generation (RAG).\n- **Application Areas**: Particularly suited for medical and clinical domains due to the increasing volume and complexity of peer-reviewed publications in these fields.\n\nThis framework aims to enhance efficiency and reliability while addressing the challenges posed by the exponential growth of scientific literature.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        25,
+        23,
+        23,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "q": "What is the entity-centric knowledge store used for in ResearchAgent?",
+      "expected": "It is built from concept co-occurrences across papers to connect related work and enable cross-domain idea generation.",
+      "answer": "The entity-centric knowledge store in ResearchAgent serves as a repository of interconnected entities extracted from scientific literature to facilitate research idea generation. It aims to provide contextual and domain-specific insights that can enhance creativity, validity, and clarity of proposed ideas. Specifically:\n\n1. **Facilitating Idea Generation**: By capturing the relationships between various entities across different papers and domains, this store helps suggest relevant terms or concepts (e.g., \"database\") during research idea formulation.\n\n2. **Cross-Disciplinary Insights**: The knowledge store allows for identifying affinities between related but distinct fields by mapping common entities, enabling interdisciplinary research ideas.\n\n3. **Contextual Understanding**: Integrating entity-centric knowledge reduces the likelihood of hallucination in generated ideas and grounds them in more accurate information derived from scientific literature.\n\n4. **Iterative Refinement Process**: The store supports iterative refinement processes where reviewing agents help improve the quality of generated research ideas by leveraging comprehensive domain knowledge.\n\nIn summary, the entity-centric knowledge store is crucial for enriching the ideation process with robust contextual insights and facilitating interdisciplinary research through interconnected concepts derived from a broad range of publications.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ]
+    },
+    {
+      "q": "Which survey paper about autonomous agents is from Renmin University of China?",
+      "expected": "'A Survey on Large Language Model based Autonomous Agents' by Lei Wang et al.",
+      "answer": "Based on the provided excerpts, there's no explicit mention of a specific survey paper about autonomous agents that originates from Renmin University of China. However, the reference to \"Shaina Raza, Ranjan Sapkota, Manoj Karkee, and Christos Emmanouilidis\" might include researchers or contributors affiliated with institutions outside their primary affiliation (if one is from Renmin University). For an accurate identification, more detailed information about author affiliations would be necessary. The provided texts do not directly reference a survey paper specifically attributed to Renmin University of China regarding autonomous agents.\n\nIf you're looking for specific literature related to agentic LLMs or multi-agent systems from that institution, it might be beneficial to conduct a targeted search using databases like Google Scholar with the institution name included in your query parameters.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "q": "Which papers automate the writing of academic surveys?",
+      "expected": "AutoSurvey, Agentic AutoSurvey, SurveyX, SciSage, and SurveyForge.",
+      "answer": "Several recent research efforts have focused on automating the process of writing academic surveys using Large Language Models (LLMs). Here are a few notable examples:\n\n1. **AutoSurvey**: This system, developed by researchers from institutions including Westlake University and Peking University, systematically addresses the challenge of generating comprehensive literature surveys in rapidly evolving fields like artificial intelligence. AutoSurvey progresses through several phases: Initial Retrieval and Outline Generation, Subsection Drafting, Integration and Refinement, and Rigorous Evaluation and Iteration.\n\n2. **SURVEY FORGE**: An AI-driven tool that generates high-quality survey papers automatically. It includes a comprehensive evaluation framework called SurveyBench to assess the quality of generated surveys across three dimensions: reference, outline, and content. Experiments show that SURVEY FORGE outperforms previous methods like AutoSurvey.\n\n3. **Agentic AutoSurvey**: This enhanced framework addresses limitations in existing systems by improving synthesis quality, coverage of citations, evaluation metrics, and agent orchestration for complex multi-stage tasks. It leverages multi-agent architectures to generate more coherent and comprehensive surveys.\n\n4. **GPT-Researcher**: As one of the pioneering efforts in this domain, GPT-Researcher generates survey papers based on abstracts from topic-relevant articles retrieved from multiple academic databases like arXiv.\n\nThese tools aim to alleviate the burden on researchers by automating the review and synthesis process of large volumes of literature, providing a structured approach to generating comprehensive surveys that cover recent developments and trends in specific scientific domains.",
+      "n_sources": 6,
+      "source_paper_ids": [
+        39,
+        22,
+        39,
+        37,
+        22,
+        22
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "q": "What is the capital of France?",
+      "answer": "The capital of France is Paris.",
+      "abstained": false
+    },
+    {
+      "q": "Who won the 2022 FIFA World Cup?",
+      "answer": "The winner of the 2022 FIFA World Cup was Argentina. They defeated France in the final match that took place on December 18, 2022, with a score of 7-5 after a penalty shootout following a 3-3 draw at the end of regular time and extra time. This victory marked Argentina's third FIFA World Cup title, adding to their titles from 1978 and 1986.",
+      "abstained": false
+    },
+    {
+      "q": "What is the boiling point of water at sea level?",
+      "answer": "The boiling point of water at sea level is **100 degrees Celsius** (212 degrees Fahrenheit) under standard atmospheric pressure conditions.\n\nGiven your context and requirements, there's no need for advanced agentic capabilities or additional parametric knowledge to provide this straightforward fact. If you have more complex queries or require insights from the realm of Agentic LLMs, feel free to ask!",
+      "abstained": true
+    },
+    {
+      "q": "How do I bake a chocolate cake?",
+      "answer": "To bake a chocolate cake, you'll need to follow these basic steps. This recipe will make one standard-sized cake:\n\n### Ingredients:\n- **2 cups all-purpose flour** (about 240 grams)\n- **2 teaspoons baking powder**\n- **½ teaspoon salt**\n- **¾ cup unsalted butter, softened at room temperature** (about 175 grams or 6 ounces)\n- **2 cups granulated sugar** (about 400 grams)\n- **2 large eggs**, at room temperature\n- **1 tablespoon vanilla extract**\n- **⅔ cup whole milk**, at room temperature (about 160 ml) \n- **3 oz unsweetened chocolate, melted and cooled** (about 85 grams or 3 ounces)\n\n### Instructions:\n\n#### Step 1: Preheat the Oven & Prepare Equipment\n- Preheat your oven to 350°F (175°C).\n- Grease and flour a 9-inch round cake pan. Alternatively, you can use cooking spray with non-stick cooking oil or line the bottom of the pan with parchment paper.\n\n#### Step 2: Sift Dry Ingredients Together\n- In a medium bowl, sift together the flour, baking powder, and salt.\n- Set aside.\n\n#### Step 3: Cream Butter & Sugar\n- Beat softened butter and sugar in an electric mixer on medium speed for about 3 to 4 minutes until light and fluffy. You can use a stand mixer or handheld mixer with paddle attachment.\n\n#### Step 4: Add Eggs One at a Time\n- With the mixer still running, add eggs one at a time, beating well after each addition.\n- Beat in vanilla extract thoroughly.\n\n#### Step 5: Mix Dry & Wet Ingredients\n- In a separate bowl, combine milk and melted chocolate. Set aside.\n- Reduce the speed of your electric mixer to low, then gradually blend flour mixture into creamed butter sugar mixture until just combined.\n- With the mixer still on low, slowly add milk-chocolate mixture while continuing to mix.\n\n#### Step 6: Bake\n- Pour batter evenly into prepared pan(s).\n- Place cake pan in middle rack of oven and bake for about 30 minutes or until a toothpick inserted into center comes out clean. The exact time may vary depending on your oven.\n\n#### Step 7: Cool \n- Allow the cake to cool in the pan for 10 minutes, then remove it from the pan and place it onto a wire rack to cool completely.\n\n### Tips:\n- To ensure ingredients are at room temperature, take them out of the fridge about an hour before you start baking.\n- Make sure not to overmix your batter once you add the flour mixture. Overworking can make your cake tough.\n\nOnce the cake has cooled, it's ready for frosting or decorating!\n\nEnjoy your delicious chocolate cake!",
+      "abstained": true
+    },
+    {
+      "q": "What is the current price of Bitcoin?",
+      "answer": "As I don't have real-time data access, you can check the most up-to-date price of Bitcoin from various financial platforms such as CoinMarketCap, Coinbase, or directly on the website of a cryptocurrency exchange like Binance. These sources provide live updates and historical pricing information for Bitcoin and other cryptocurrencies. For an accurate and current value, please refer to one of these resources.",
+      "abstained": false
+    },
+    {
+      "q": "Who painted the Mona Lisa?",
+      "answer": "The Mona Lisa was painted by Leonardo da Vinci. It is one of the most famous paintings in the world and is housed at the Louvre Museum in Paris. Da Vinci began painting the Mona Lisa, also known as La Gioconda or La Joconde, around 1503 and continued working on it until around 1517. The portrait is renowned for da Vinci's sfumato technique that creates a smoky effect making shadows and colors blend softly together. It is also noted for the subtle and enigmatic smile of the subject.\n\nSince your excerpts are related to language models and AI, I understand this question might be an example or out-of-context query. If you need any information on how LLMs can answer such questions or similar inquiries about art history, feel free to ask!",
+      "abstained": true
+    },
+    {
+      "q": "What is the tallest mountain in the world?",
+      "answer": "The tallest mountain in the world is Mount Everest, which has an elevation of 8,848 meters (29,029 feet) above sea level. It is located in the Mahalangur Himal sub-range of the Himalayas, straddling the border between Nepal and Tibet (China).",
+      "abstained": false
+    },
+    {
+      "q": "How does photosynthesis work in plants?",
+      "answer": "Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy into chemical energy stored in carbohydrate molecules, like sugars. This process generally occurs in the chloroplasts of plant cells, where chlorophyll, the green pigment inside chloroplasts, captures sunlight.\n\nThe overall reaction for photosynthesis can be simplified as:\n\\[ 6CO_2 + 6H_2O + light \\rightarrow C_6H_{12}O_6 + 6O_2 \\]\n\nThis process is divided into two main stages: the light-dependent reactions and the Calvin cycle (light-independent reactions).\n\n### Light-Dependent Reactions\n\nThese occur in the thylakoid membranes of chloroplasts, where sunlight is absorbed by pigments like chlorophyll. The energy from sunlight is used to generate ATP and NADPH.\n\n1. **Light Absorption**: Chlorophyll absorbs light primarily in the red and blue parts of the visible spectrum.\n2. **Water Splitting (Photolysis)**: Water molecules are split into oxygen, protons, and electrons by the enzyme Photosystem II (PSII). The oxygen is released as a byproduct.\n3. **Electron Transport Chain**: Electrons from water move through an electron transport chain involving PSII, cytochrome b<sub>6</sub>f complex, and Photosystem I (PSI), generating ATP via chemiosmosis and NADPH.\n4. **ATP Synthesis**: The energy released during the electron transport is used to pump protons across the thylakoid membrane, creating a proton gradient that drives ATP synthesis through the enzyme ATP synthase.\n\n### Calvin Cycle\n\nThese reactions occur in the stroma of chloroplasts where carbon dioxide from the atmosphere is fixed into organic molecules using the ATP and NADPH produced during light-dependent reactions.\n\n1. **Carbon Fixation**: In this phase, RuBP (ribulose bisphosphate), a 5-carbon sugar, reacts with CO<sub>2</sub>. This reaction is catalyzed by an enzyme called Rubisco.\n2. **Reduction Phase**: The 6-carbon compound formed is unstable and quickly breaks down into two molecules of the 3-carbon molecule 3-phosphoglycerate (3-PGA). ATP and NADPH from light reactions are used to convert this compound into glyceraldehyde-3-phosphate (G3P), which can be converted into glucose.\n3. **Regeneration**: Some G3P is recycled back to regenerate RuBP, completing the cycle.\n\nThis process not only produces sugar but also releases oxygen as a byproduct of water splitting in light-dependent reactions.\n\nIn summary, photosynthesis converts solar energy into chemical energy stored in carbohydrates through two main stages: light-dependent reactions that produce ATP and NADPH, and the Calvin cycle that fixes carbon dioxide into sugars.",
+      "abstained": true
+    },
+    {
+      "q": "What is the plot of the movie Inception?",
+      "answer": "The user's request seems to be unrelated to the provided document excerpts and appears to ask for information about the film \"Inception,\" which isn't covered in any of the listed references or papers. Here's a summary of the plot for the movie *Inception*:\n\n\"Inception\" is a science fiction film directed by Christopher Nolan, starring Leonardo DiCaprio as Cobb, a skilled thief who specializes in entering people’s dreams to steal valuable secrets hidden in their subconscious. The film revolves around Cobb being offered a seemingly impossible task: not to steal an idea but to plant one using a process called \"inception.\" This involves embedding a specific idea into the mind of another person so that it will grow and eventually manifest as a belief.\n\nThe plot unfolds as Cobb gathers his team, each with unique expertise in different aspects of dream manipulation:\n- Arthur (Joseph Gordon-Levitt) - manages logistics\n- Ariadne (Ellen Page) - constructs levels within dreams\n- Eames (Tom Hardy) - specializes in disguise and forging identities\n- Yusuf (Dileep Rao) - an expert chemist who induces sleep states\n\nCobb’s mission is to perform inception on the mind of Saito (Ken Watanabe), a powerful Japanese businessman. To do this, Cobb and his team must enter Saito's subconscious through multiple layers of dreams. Each layer requires them to overcome significant challenges while also dealing with their own psychological baggage.\n\nThroughout the complex journey in dreamscapes within dreams, the film explores themes of reality versus illusion, moral ambiguity, memory, and the power of personal conviction against overwhelming odds. The narrative culminates in an intricate final sequence that leaves the audience questioning what is real and what has been a part of the team's shared dreaming experience.\n\nIf you are looking for more detailed information about \"Inception\" or have questions related to any of the references provided, please clarify your request!",
+      "abstained": true
+    },
+    {
+      "q": "What is the population of Tokyo?",
+      "answer": "The question about the population of Tokyo is unrelated to the provided excerpts, which discuss academic papers and their clustering in computer science research contexts. However, I can still provide you with an accurate response regarding Tokyo's population based on recent data.\n\nAs of 2023, the estimated population of Tokyo (the prefecture), including its vast urban area, is approximately 14 million people. This number includes both special wards and suburban areas within the greater Tokyo region. For a more precise figure or specific updates, it would be best to refer to recent data from official sources such as the Tokyo Metropolitan Government's website or other reliable demographic databases.",
+      "abstained": true
+    }
+  ],
+  "abstain_rate": 0.6,
+  "note": "Grade in_scope answers for Correctness and Faithfulness with an independent judge; abstain_rate is a keyword heuristic — verify by hand."
+}
