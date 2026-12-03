@@ -108,6 +108,8 @@ export default function UploadPage() {
                     </div>
                     {file.status === 'ready'
                       ? <CheckCircle2 size={16} className="text-green-500 shrink-0" />
+                      : file.status === 'error'
+                      ? <AlertTriangle size={16} className="text-red-500 shrink-0" title="Processing failed — try re-uploading" />
                       : <Loader2 size={16} className="text-gray-400 animate-spin shrink-0" />
                     }
                     <button

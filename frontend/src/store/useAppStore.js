@@ -264,14 +264,17 @@ export const useAppStore = create((set, get) => ({
 
     // Connected: upload each file to the backend → PostgreSQL + ChromaDB.
     const projectId = await get().ensureActiveProject()
+    let anyProcessing = false
     for (const f of files) {
       const tempId = `tmp-${Date.now()}-${f.name}`
       set((s) => ({ uploadedFiles: [...s.uploadedFiles, { id: tempId, name: f.name, size: f.size, status: 'uploading', color: 'slate' }] }))
       try {
         const paper = await api.uploadPaper(projectId, f)
+        const status = paper.status === 'ready' ? 'ready' : paper.status === 'error' ? 'error' : 'processing'
+        if (status === 'processing') anyProcessing = true
         set((s) => ({
           uploadedFiles: s.uploadedFiles.map((u) => u.id === tempId
-            ? { id: paper.id, name: paper.filename, size: paper.file_size, status: paper.status === 'ready' ? 'ready' : 'uploading', color: 'slate' }
+            ? { id: paper.id, name: paper.filename, size: paper.file_size, status, color: 'slate' }
             : u),
         }))
       } catch (e) {
@@ -281,6 +284,42 @@ export const useAppStore = create((set, get) => ({
     }
     // Refresh stats so the dashboard reflects the new papers.
     try { set({ stats: await api.getStats() }) } catch {}
+    // Papers embed in the background on the server, so poll until they finish.
+    if (anyProcessing) get()._pollPapers(projectId)
+  },
+
+  // Poll the backend until all uploaded papers reach ready/error. The upload
+  // endpoint returns immediately with status "processing"; without this, the
+  // spinner would never update.
+  _pollingActive: false,
+  _pollPapers: (projectId) => {
+    if (get()._pollingActive) return
+    set({ _pollingActive: true })
+    let attempts = 0
+    const tick = async () => {
+      attempts += 1
+      try {
+        const papers = await api.getPapers(projectId)
+        const byId = {}
+        papers.forEach((p) => { byId[p.id] = p })
+        set((s) => ({
+          uploadedFiles: s.uploadedFiles.map((u) => {
+            const p = byId[u.id]
+            if (!p) return u
+            const st = p.status === 'ready' ? 'ready' : p.status === 'error' ? 'error' : 'processing'
+            return u.status === st ? u : { ...u, status: st }
+          }),
+        }))
+      } catch { /* keep polling through transient network errors */ }
+      const pending = get().uploadedFiles.some((u) => u.status === 'processing' || u.status === 'uploading')
+      if (pending && attempts < 90) {       // cap at ~4.5 min as a safety net
+        setTimeout(tick, 3000)
+      } else {
+        set({ _pollingActive: false })
+        try { set({ stats: await api.getStats() }) } catch {}
+      }
+    }
+    setTimeout(tick, 3000)
   },
 
   removeFile: async (id) => {
