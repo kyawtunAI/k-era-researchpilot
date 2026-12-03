@@ -32,6 +32,14 @@ class Settings(BaseSettings):
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
     OPENAI_MODEL: str = "gpt-4o-mini"
 
+    # --- Embeddings ------------------------------------------------------
+    # "local" = all-MiniLM via ChromaDB's built-in model (dev / big servers).
+    # "jina"  = Jina's embedding API — no model loaded in the backend, so it
+    #           runs in low memory (needed on small/free hosts like Render).
+    EMBEDDING_PROVIDER: str = "local"
+    JINA_API_KEY: str = ""
+    JINA_MODEL: str = "jina-embeddings-v2-base-en"
+
     # --- LangSmith (observability for the LangGraph pipeline) ------------
     LANGSMITH_TRACING: bool = False
     LANGSMITH_API_KEY: str = ""
