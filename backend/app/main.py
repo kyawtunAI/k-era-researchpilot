@@ -1,5 +1,5 @@
 """FastAPI application — REST endpoints wired to PostgreSQL and ChromaDB."""
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import func
@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from . import models, schemas, chroma_client, auth, ingestion, agents, llm, pipeline
 from .config import settings
-from .database import get_db, engine, Base
+from .database import get_db, engine, Base, SessionLocal
 
 
 def _owned_project(project_id, db, current):
@@ -228,14 +228,48 @@ def delete_paper(paper_id: int, db: Session = Depends(get_db),
     _invalidate_analysis(db, project_id)      # remaining analysis is now stale
 
 
+def _ingest_paper(paper_id: int, project_id: int, data: bytes):
+    """Extract → chunk → embed a paper, in the background (own DB session).
+
+    Runs after the upload response is sent, so a large PDF can take as long as
+    it needs without timing out the HTTP request. The paper's status moves from
+    'processing' to 'ready' (or 'error'); the frontend polls for it."""
+    db = SessionLocal()
+    try:
+        paper = db.query(models.Paper).get(paper_id)
+        if not paper:
+            return
+        try:
+            text = ingestion.extract_text(data)
+            chunks = ingestion.chunk_text(text)
+            if chunks:
+                chroma_client.add_chunks([
+                    {"id": f"paper{paper.id}_chunk{i}", "text": c,
+                     "paper_id": paper.id, "project_id": project_id, "page": 0}
+                    for i, c in enumerate(chunks)
+                ])
+            paper.raw_text = text[:100000]   # keep a capped copy in PostgreSQL
+            paper.status = "ready"
+            db.commit()
+            # A new paper changes the whole picture — drop stale analysis so the
+            # agents re-run over the new full set of papers.
+            _invalidate_analysis(db, project_id)
+        except Exception:  # noqa: BLE001
+            paper.status = "error"
+            db.commit()
+    finally:
+        db.close()
+
+
 @app.post("/papers/upload", response_model=schemas.PaperOut, status_code=201)
 async def upload_paper(
+    background_tasks: BackgroundTasks,
     project_id: int = Form(...),
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
     current=Depends(auth.get_current_user),
 ):
-    """Save an uploaded PDF: store the row, extract text, chunk, embed to ChromaDB."""
+    """Save an uploaded PDF, then extract/chunk/embed it in the background."""
     project = db.query(models.Project).get(project_id)
     if not project or project.user_id != current.id:
         raise HTTPException(404, "Project not found")
@@ -243,35 +277,14 @@ async def upload_paper(
     data = await file.read()
     paper = models.Paper(
         project_id=project_id, filename=file.filename,
-        file_size=len(data), status="uploading",
+        file_size=len(data), status="processing",
     )
     db.add(paper)
     db.commit()
     db.refresh(paper)
 
-    # Extract text → chunk → embed into ChromaDB.
-    try:
-        text = ingestion.extract_text(data)
-        chunks = ingestion.chunk_text(text)
-        if chunks:
-            chroma_client.add_chunks([
-                {"id": f"paper{paper.id}_chunk{i}", "text": c,
-                 "paper_id": paper.id, "project_id": project_id, "page": 0}
-                for i, c in enumerate(chunks)
-            ])
-        paper.raw_text = text[:100000]   # keep a capped copy in PostgreSQL
-        paper.status = "ready"
-        db.commit()
-        db.refresh(paper)
-    except Exception as e:
-        paper.status = "error"
-        db.commit()
-        raise HTTPException(500, f"Ingestion failed: {e}")
-
-    # A new paper changes the whole picture — drop stale comparison/gaps/report so
-    # every agent re-runs over the new full set of papers.
-    _invalidate_analysis(db, project_id)
-    db.refresh(paper)
+    # Heavy work runs after the response is sent — no request timeout on big PDFs.
+    background_tasks.add_task(_ingest_paper, paper.id, project_id, data)
     return paper
 
 
