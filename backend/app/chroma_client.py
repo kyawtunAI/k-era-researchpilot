@@ -1,22 +1,59 @@
 """ChromaDB connection: a persistent client and the paper_chunks collection."""
+import json
+import time
+import urllib.request
+
 import chromadb
 
 from .config import settings
 
 
-def _embedding_function():
-    """Pick how chunks are embedded.
+class JinaEmbedder:
+    """Embed text via Jina's API — no model loaded in the backend process, so it
+    runs in low memory (needed on small/free hosts like Render's 512 MB tier).
 
-    - "jina": call Jina's embedding API, so NO model is loaded in the backend
-      process. This keeps memory low enough for small/free hosts (Render 512 MB),
-      where loading the local model while embedding a big PDF causes an
-      out-of-memory crash.
-    - "local" (default): ChromaDB's built-in all-MiniLM model — fine for dev or
-      hosts with more RAM. Returning None makes ChromaDB use its default.
+    We use our own HTTP call (ChromaDB's built-in JinaEmbeddingFunction has a
+    too-short timeout and fails on Jina's slow cold-start calls). Includes a
+    generous timeout and retry with backoff.
     """
+
+    def __init__(self, api_key: str, model: str):
+        self.api_key = api_key
+        self.model = model
+
+    def name(self) -> str:  # chromadb asks for this
+        return "jina-api"
+
+    def _embed(self, texts: list[str]) -> list[list[float]]:
+        body = json.dumps({"model": self.model, "input": texts}).encode()
+        last = None
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(
+                    "https://api.jina.ai/v1/embeddings", data=body,
+                    headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    d = json.loads(r.read())
+                return [item["embedding"] for item in d["data"]]
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(2 * (attempt + 1))
+        raise RuntimeError(f"Jina embedding failed after retries: {last}")
+
+    def __call__(self, input: list[str]) -> list[list[float]]:  # chromadb interface
+        out: list[list[float]] = []
+        batch = 64
+        for i in range(0, len(input), batch):
+            out.extend(self._embed(input[i:i + batch]))
+        return out
+
+
+def _embedding_function():
+    """"jina" → Jina API (low memory); "local" (default) → ChromaDB's built-in
+    all-MiniLM model (fine for dev / hosts with more RAM; None = the default)."""
     if settings.EMBEDDING_PROVIDER == "jina" and settings.JINA_API_KEY:
-        from chromadb.utils import embedding_functions as ef
-        return ef.JinaEmbeddingFunction(api_key=settings.JINA_API_KEY, model_name=settings.JINA_MODEL)
+        return JinaEmbedder(settings.JINA_API_KEY, settings.JINA_MODEL)
     return None
 
 
