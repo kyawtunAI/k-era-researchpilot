@@ -43,7 +43,7 @@ class JinaEmbedder:
 
     def __call__(self, input: list[str]) -> list[list[float]]:  # chromadb interface
         out: list[list[float]] = []
-        batch = 64
+        batch = 100  # fewer round-trips = faster on slow hosts
         for i in range(0, len(input), batch):
             out.extend(self._embed(input[i:i + batch]))
         return out
@@ -70,9 +70,9 @@ def add_chunks(chunks: list[dict]) -> int:
     Chroma auto-embeds the text with its default embedder (swap for BGE-M3 later).
     Returns the new total count in the collection.
     """
-    # Add in small batches so embedding never spikes memory (and so we stay
-    # within the embedding API's per-request limits).
-    batch_size = 64
+    # Add in batches so embedding never spikes memory (and so we stay within
+    # the embedding API's per-request limits).
+    batch_size = 100
     for i in range(0, len(chunks), batch_size):
         batch = chunks[i:i + batch_size]
         collection.add(
