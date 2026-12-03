@@ -67,7 +67,13 @@ app.add_middleware(
 def health(db: Session = Depends(get_db)):
     """Confirms both databases are reachable."""
     db.execute(func.now())  # touches PostgreSQL
-    return {"status": "ok", "postgres": "connected", "chroma_chunks": chroma_client.count()}
+    return {
+        "status": "ok", "postgres": "connected", "chroma_chunks": chroma_client.count(),
+        "embedding_provider": settings.EMBEDDING_PROVIDER,
+        "jina_key_set": bool(settings.JINA_API_KEY),
+        "llm_provider": settings.LLM_PROVIDER,
+        "openai_key_set": bool(settings.OPENAI_API_KEY),
+    }
 
 
 # ---- Stats (for the dashboard cards) --------------------------------------
@@ -254,7 +260,10 @@ def _ingest_paper(paper_id: int, project_id: int, data: bytes):
             # A new paper changes the whole picture — drop stale analysis so the
             # agents re-run over the new full set of papers.
             _invalidate_analysis(db, project_id)
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            import traceback
+            traceback.print_exc()
+            print(f"[ingest] paper {paper_id} FAILED: {e!r}", flush=True)
             paper.status = "error"
             db.commit()
     finally:
