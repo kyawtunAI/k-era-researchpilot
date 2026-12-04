@@ -13,7 +13,7 @@ const PRESETS = {
   gemini:     { label: 'Google Gemini',            provider: 'gemini', base_url: '',                               model: 'gemini-2.0-flash',                  keyHint: 'aistudio.google.com/apikey',   editableUrl: false },
   openai:     { label: 'OpenAI',                   provider: 'openai', base_url: 'https://api.openai.com/v1',       model: 'gpt-4o-mini',                       keyHint: 'platform.openai.com/api-keys', editableUrl: false },
   openrouter: { label: 'OpenRouter (many models)', provider: 'openai', base_url: 'https://openrouter.ai/api/v1',    model: 'meta-llama/llama-3.1-8b-instruct',  keyHint: 'openrouter.ai/keys',           editableUrl: false },
-  groq:       { label: 'Groq (fast, free tier)',   provider: 'openai', base_url: 'https://api.groq.com/openai/v1',  model: 'llama-3.1-8b-instant',              keyHint: 'console.groq.com/keys',        editableUrl: false },
+  groq:       { label: 'Groq (fast, free tier)',   provider: 'openai', base_url: 'https://api.groq.com/openai/v1',  model: 'openai/gpt-oss-20b',                keyHint: 'console.groq.com/keys',        editableUrl: false },
   custom:     { label: 'Custom (OpenAI-compatible)', provider: 'openai', base_url: '',                              model: '',                                  keyHint: '',                             editableUrl: true },
 }
 
@@ -78,6 +78,9 @@ export function ModelSwitch() {
     setBusy(false)
   }
 
+  // Switch back to the app's shared default key (clears the user's own key).
+  const useDefault = () => apply({ provider: 'openai', api_key: '', base_url: '', model: '' })
+
   const openCloud = () => {
     const pk = presetFromInfo(info)
     setPreset(pk)
@@ -139,11 +142,37 @@ export function ModelSwitch() {
       <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest px-1 mb-1.5 flex items-center gap-1.5">
         AI Model {busy && <Loader2 size={10} className="animate-spin" />}
       </p>
-      <div className="flex gap-1 bg-gray-100 rounded-xl p-1 overflow-hidden">
-        {localEnabled && (
+      {localEnabled && (
+        <div className="flex gap-1 bg-gray-100 rounded-xl p-1 overflow-hidden mb-1.5">
           <Opt id="ollama" label="Ollama" sub="Free · local" Icon={Cpu} onClick={() => apply({ provider: 'ollama' })} />
-        )}
-        <Opt id="cloud" label={isCloud ? cloudLabel() : 'Cloud API'} sub="Your key" Icon={Cloud} onClick={openCloud} />
+        </div>
+      )}
+
+      {/* Two clear choices: the app's free default, or bring-your-own-key. */}
+      <div className="space-y-1.5">
+        {/* 1. Free default — uses the app's key, no setup needed */}
+        <button onClick={useDefault} disabled={busy} title="Use the app's free default model"
+          className={cn('w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left border transition-colors',
+            isCloud && !info.own_key ? 'bg-slate-50 border-slate-300' : 'bg-white border-gray-200 hover:border-slate-300')}>
+          <Sparkles size={14} className={cn('shrink-0', isCloud && !info.own_key ? 'text-slate-800' : 'text-gray-400')} />
+          <div className="leading-tight min-w-0 flex-1">
+            <p className="text-[12px] font-semibold text-gray-900 truncate">openai/gpt-oss-20b</p>
+            <p className="text-[10px] text-gray-400 truncate">Free default · no key needed</p>
+          </div>
+          {isCloud && !info.own_key && <Check size={13} className="text-green-600 shrink-0" />}
+        </button>
+
+        {/* 2. Bring your own API key (BYOK) */}
+        <button onClick={openCloud} disabled={busy} title="Use your own API key"
+          className={cn('w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left border transition-colors',
+            isCloud && info.own_key ? 'bg-slate-50 border-slate-300' : 'bg-white border-gray-200 hover:border-slate-300')}>
+          <KeyRound size={14} className={cn('shrink-0', isCloud && info.own_key ? 'text-green-600' : 'text-gray-400')} />
+          <div className="leading-tight min-w-0 flex-1">
+            <p className="text-[12px] font-semibold text-gray-900 truncate">Add your own API key</p>
+            <p className="text-[10px] text-gray-400 truncate">{isCloud && info.own_key ? `${info.model} · your key` : 'Bring your own key (BYOK)'}</p>
+          </div>
+          {isCloud && info.own_key && <Check size={13} className="text-green-600 shrink-0" />}
+        </button>
       </div>
 
       {/* Local model picker (only for Ollama) */}
@@ -165,18 +194,6 @@ export function ModelSwitch() {
             <Sparkles size={13} />
           </button>
         </div>
-      )}
-
-      {/* Active cloud model + edit */}
-      {isCloud && (
-        <button onClick={openCloud}
-          className="mt-1.5 w-full flex items-center gap-2 px-2.5 py-1.5 bg-white border border-gray-200 rounded-lg text-left hover:border-slate-300 transition-colors">
-          <KeyRound size={13} className={info.key_set ? 'text-green-600 shrink-0' : 'text-amber-500 shrink-0'} />
-          <div className="leading-tight min-w-0 flex-1">
-            <p className="text-[12px] font-medium text-gray-700 truncate">{info.model}</p>
-            <p className="text-[10px] text-gray-400 truncate">{info.key_set ? 'Key set · tap to edit' : 'No key yet · tap to add'}</p>
-          </div>
-        </button>
       )}
 
       {/* Cloud (BYOK) modal */}

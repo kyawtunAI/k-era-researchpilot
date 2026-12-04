@@ -369,8 +369,11 @@ def _parse_gaps(raw: str) -> list[dict]:
 
 @app.get("/llm")
 def llm_status(current=Depends(auth.get_current_user)):
-    """The current user's active AI config (BYOK — their own provider + key)."""
-    return llm.provider_info(_cfg(current))
+    """The current user's active AI config. `own_key` is True only when the user
+    has saved their OWN key (BYOK); otherwise they're on the app's shared key."""
+    info = llm.provider_info(_cfg(current))
+    info["own_key"] = bool(getattr(current, "llm_api_key", None))
+    return info
 
 
 class LLMConfig(BaseModel):
