@@ -78,5 +78,13 @@ See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Vercel (frontend) + Render (Docker ba
 
 ---
 
+## 📄 Research paper
+This project implements and extends the peer-reviewed paper:
+
+> **Design and Evaluation of a Multi-Agent RAG-Based Research Assistant for Academic Literature Analysis**
+> Kyaw Tun. *IEEE International Conference on Information Technology (InCIT), 2026 — to appear.*
+
+---
+
 ## 👤 Author
 **Kyaw Tun** — College of Digital Innovation Technology, Rangsit University, Thailand.
