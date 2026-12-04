@@ -63,7 +63,7 @@ app.add_middleware(
 
 
 # ---- Health ---------------------------------------------------------------
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health(db: Session = Depends(get_db)):
     """Confirms both databases are reachable."""
     db.execute(func.now())  # touches PostgreSQL
