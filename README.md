@@ -80,4 +80,3 @@ See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Vercel (frontend) + Render (Docker ba
 
 ## 👤 Author
 **Kyaw Tun** — College of Digital Innovation Technology, Rangsit University, Thailand.
-Co-authors: Apicha Deearom, Karn Yongsiriwit.
