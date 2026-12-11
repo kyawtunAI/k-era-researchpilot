@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
-import { Brain, Loader2 } from 'lucide-react'
+import { Brain, Loader2, ArrowLeft } from 'lucide-react'
 
-export default function LoginPage() {
+export default function LoginPage({ initialMode = 'login', onBack }) {
   const login    = useAuthStore((s) => s.login)
   const register = useAuthStore((s) => s.register)
   const loading  = useAuthStore((s) => s.loading)
   const error    = useAuthStore((s) => s.error)
 
-  const [mode, setMode] = useState('login')   // 'login' | 'register'
+  const [mode, setMode] = useState(initialMode)   // 'login' | 'register'
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -24,6 +24,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#f7f8fa] px-4">
       <div className="w-full max-w-sm">
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 text-[13px] font-medium text-gray-500 hover:text-gray-800 transition-colors mb-6"
+          >
+            <ArrowLeft size={15} /> Back to home
+          </button>
+        )}
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <div className="w-12 h-12 bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl flex items-center justify-center shadow-sm mb-3">

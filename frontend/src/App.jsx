@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useAppStore } from './store/useAppStore'
 import { useAuthStore } from './store/useAuthStore'
 import { Sidebar } from './components/Sidebar'
+import LandingPage   from './pages/LandingPage'
 import LoginPage     from './pages/LoginPage'
 import DashboardPage  from './pages/DashboardPage'
 import ProjectsPage   from './pages/ProjectsPage'
@@ -17,11 +18,18 @@ export default function App() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const initFromApi = useAppStore((s) => s.initFromApi)
 
+  // Logged-out view: landing page first; `authMode` opens the sign-in/up screen.
+  const [authMode, setAuthMode] = useState(null)  // null | 'login' | 'register'
+
   // Once logged in, load live data from the backend (falls back to mock).
   useEffect(() => { if (isAuthenticated) initFromApi() }, [isAuthenticated, initFromApi])
 
-  // Not logged in → only the login page.
-  if (!isAuthenticated) return <LoginPage />
+  // Not logged in → landing page, or the auth screen once the visitor clicks in.
+  if (!isAuthenticated) {
+    return authMode
+      ? <LoginPage initialMode={authMode} onBack={() => setAuthMode(null)} />
+      : <LandingPage onGetStarted={(mode) => setAuthMode(mode)} />
+  }
 
   return (
     <BrowserRouter>
