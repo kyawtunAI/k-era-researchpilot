@@ -79,10 +79,19 @@ See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Vercel (frontend) + Render (Docker ba
 ---
 
 ## 📄 Research paper
-This project implements and extends the peer-reviewed paper:
+
+This project is the working implementation of a **peer-reviewed, accepted** research paper:
 
 > **Design and Evaluation of a Multi-Agent RAG-Based Research Assistant for Academic Literature Analysis**
-> Kyaw Tun. *IEEE International Conference on Information Technology (InCIT), 2026 — to appear.*
+> Kyaw Tun · College of Digital Innovation Technology, Rangsit University, Thailand
+> *Accepted at the IEEE International Conference on Information Technology (InCIT) 2026 — publication forthcoming in IEEE Xplore.*
+
+The paper presents the system's multi-agent RAG architecture — a LangGraph pipeline of
+specialized agents (retrieve → summarize → compare → detect gaps → report) — and evaluates
+its ability to accelerate literature review and surface research gaps. This repository is the
+reference implementation of that work.
+
+> 📌 The official DOI / IEEE Xplore link will be added here once the proceedings are published.
 
 ---
 
