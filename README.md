@@ -1,8 +1,16 @@
 # K-Era ResearchPilot
 
+### 🚀 **[Live app → researchpilot.k-era.dev](https://researchpilot.k-era.dev)**
+
+[![Live App](https://img.shields.io/badge/Live-researchpilot.k--era.dev-10b981?style=flat-square&logo=vercel&logoColor=white)](https://researchpilot.k-era.dev)
+[![Paper](https://img.shields.io/badge/Paper-IEEE%20InCIT%202026-00629B?style=flat-square&logo=ieee&logoColor=white)](#-research-paper)
+![Stack](https://img.shields.io/badge/Stack-React%20%2B%20FastAPI%20%2B%20LangGraph-3b82f6?style=flat-square)
+
 An AI research assistant that reads your papers, answers questions **grounded in those papers with citations**, compares them, and finds **research gaps** — powered by a multi-agent **Retrieval-Augmented Generation (RAG)** pipeline.
 
 > Based on the peer-reviewed paper *"Design and Evaluation of a Multi-Agent RAG-Based Research Assistant for Academic Literature Analysis"* (IEEE **InCIT 2026**).
+
+👉 **Try it live at [researchpilot.k-era.dev](https://researchpilot.k-era.dev)** — sign up free and upload a PDF to see the agents in action.
 
 ---
 
@@ -74,7 +82,7 @@ npm run dev                                       # http://localhost:5173
 Local dev uses Ollama by default (`LLM_PROVIDER=ollama`, `OLLAMA_MODEL=llama3.2`).
 
 ## ☁️ Deploy
-See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Vercel (frontend) + Render (Docker backend) + Postgres, with Groq as the free default model and optional LangSmith tracing.
+Live at **[researchpilot.k-era.dev](https://researchpilot.k-era.dev)**. See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Vercel (frontend) + Render (Docker backend) + Postgres, with Groq as the free default model and optional LangSmith tracing.
 
 ---
 
